@@ -102,10 +102,10 @@ export default function PropertyCard({ property, isSavedInitial = false }: Prope
         <button
           onClick={toggleFavorite}
           disabled={loading}
-          className={`absolute top-4 right-4 h-9 w-9 rounded-full bg-obsidian-950/80 backdrop-blur-md border flex items-center justify-center transition-all duration-300 ${
+          className={`absolute top-4 right-4 h-9 w-9 rounded-full bg-obsidian-950/80 backdrop-blur-md  flex items-center justify-center transition-all duration-300 ${
             isSaved 
-              ? 'border-gold-500 text-gold-500' 
-              : 'border-gray-800 text-gray-400 hover:text-gold-500 hover:border-gold-500/30'
+              ? ' text-gold-500' 
+              : ' text-gray-400 hover:text-gold-500 hover:border-gold-500/30'
           }`}
           aria-label="Save property"
         >
@@ -118,7 +118,7 @@ export default function PropertyCard({ property, isSavedInitial = false }: Prope
         
         {/* Title & Price */}
         <div className="space-y-1">
-          <h3 className="text-lg font-bold tracking-tight text-white line-clamp-1 group-hover:text-gold-500 transition-colors duration-300">
+          <h3 className="text-lg font-bold tracking-tight text-foreground line-clamp-1 group-hover:text-gold-500 transition-colors duration-300">
             {property.title}
           </h3>
           <div className="flex items-baseline space-x-1">
@@ -141,11 +141,11 @@ export default function PropertyCard({ property, isSavedInitial = false }: Prope
 
         {/* Features Shimmer */}
         {property.features && property.features.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-2 border-t border-gray-900">
+          <div className="flex flex-wrap gap-1.5 pt-2 border-t border-obsidian-700">
             {property.features.slice(0, 3).map((feat, idx) => (
               <span 
                 key={idx}
-                className="text-[10px] font-medium px-2 py-0.5 rounded bg-obsidian-800 border border-gray-800 text-gray-400"
+                className="text-[10px] font-medium px-2 py-0.5 rounded bg-obsidian-800  text-gray-400"
               >
                 {feat}
               </span>

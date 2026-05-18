@@ -1,31 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --background: #080808;
-  --foreground: #f3f4f6;
+  --background: #fbfaff; /* Pristine white with a subtle purple-lavender tint */
+  --foreground: #100b21; /* High-contrast professional deep purple text */
   
-  --gold-50: #fbf7e6;
-  --gold-100: #f5ebb7;
-  --gold-200: #eede85;
-  --gold-300: #e4cc53;
-  --gold-400: #dcb82e;
-  --gold-500: #d4af37; /* Primary Gold Accent */
-  --gold-600: #b5902b;
-  --gold-700: #937122;
-  --gold-800: #71531a;
-  --gold-900: #513912;
-  --gold-950: #30210a;
+  /* Brand accents: Purple and White shades mapped to previous gold tokens for instant drop-in compatibility */
+  --gold-50: #faf5ff;
+  --gold-100: #f3e8ff;
+  --gold-200: #e9d5ff;
+  --gold-300: #d8b4fe;
+  --gold-400: #c084fc;
+  --gold-500: #7c3aed; /* Primary Majestic Purple Accent */
+  --gold-600: #6d28d9;
+  --gold-700: #5b21b6;
+  --gold-800: #4c1d95;
+  --gold-900: #3b0764;
+  --gold-950: #2e004f;
 
-  --emerald-950: #022c22;
-  --emerald-900: #064e3b;
-  --emerald-800: #065f46;
-  --emerald-700: #047857;
+  --emerald-950: #e6fcf5;
+  --emerald-900: #c3fae8;
+  --emerald-800: #96f2d7;
+  --emerald-700: #12b886;
 
-  --obsidian-950: #050505;
-  --obsidian-900: #0c0c0c;
-  --obsidian-800: #141414;
-  --obsidian-700: #1e1e1e;
-  --obsidian-600: #2a2a2a;
+  /* Obsidian dark-panel tokens mapped to luxury white and soft lavender-gray elements */
+  --obsidian-950: #f6f5fa; /* Main Layout & Body Background */
+  --obsidian-900: #ffffff; /* Card / Panel Background */
+  --obsidian-800: #f0edf6; /* Input Fields / Section Background */
+  --obsidian-700: #e2def0; /* Border Lines / Dividers */
+  --obsidian-600: #d1cbdc; /* Highlighted Borders */
 }
 
 @theme inline {
@@ -57,6 +59,18 @@
 
   --font-sans: 'Outfit', sans-serif;
   --font-serif: 'Playfair Display', serif;
+
+  /* Dynamic contrast compatibility: overwrite gray tokens so they have beautiful, high-contrast dark purple-slate values on light backgrounds */
+  --color-gray-50: #fbfbfe;
+  --color-gray-100: #eae7f2;
+  --color-gray-200: #d5d0e5;
+  --color-gray-300: #625983; /* High-contrast text lavender-slate */
+  --color-gray-400: #423b5c;
+  --color-gray-500: #2a243e;
+  --color-gray-600: #1b162c;
+  --color-gray-700: #130f20;
+  --color-gray-800: #0a0712;
+  --color-gray-900: #050309;
 }
 
 /* Global resets & Premium scrollbars */
@@ -73,7 +87,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Gold scrollbar */
+/* Purple scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -92,12 +106,12 @@ body {
   background: var(--gold-500);
 }
 
-/* Premium utility classes */
+/* Premium light purple glass panels */
 .glass-panel {
-  background: rgba(14, 14, 14, 0.75);
+  background: rgba(255, 255, 255, 0.90);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(124, 58, 237, 0.12);
 }
 
 .glass-panel-hover {
@@ -105,19 +119,19 @@ body {
 }
 
 .glass-panel-hover:hover {
-  border-color: rgba(212, 175, 55, 0.3);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.05);
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow: 0 8px 30px rgba(124, 58, 237, 0.08), 0 0 15px rgba(124, 58, 237, 0.02);
   transform: translateY(-2px);
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #f5ebb7 0%, #d4af37 50%, #71531a 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 60%, #1e1b4b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-gradient-bg {
-  background: linear-gradient(135deg, #eede85 0%, #d4af37 50%, #937122 100%);
+  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 50%, #5b21b6 100%);
 }
 
 .gold-border {
@@ -125,11 +139,11 @@ body {
 }
 
 .gold-glow {
-  box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+  box-shadow: 0 0 15px rgba(124, 58, 237, 0.2);
 }
 
 .gold-glow-hover:hover {
-  box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+  box-shadow: 0 0 25px rgba(124, 58, 237, 0.4);
 }
 
 /* Animations helper */

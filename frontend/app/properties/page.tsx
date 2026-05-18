@@ -225,7 +225,7 @@ export default function ExploreProperties() {
                 placeholder="Search key words or Plateau State districts..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-obsidian-950 border border-gray-800 rounded-lg pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-gold-500 transition-colors"
+                className="w-full bg-obsidian-950 border border-gold-800 rounded-lg pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-gold-500 transition-colors"
               />
             </div>
 
@@ -236,14 +236,14 @@ export default function ExploreProperties() {
                 placeholder="District (e.g. Rayfield, Bukuru)"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                className="w-full bg-obsidian-950 border border-gray-800 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-gold-500 transition-colors"
+                className="w-full bg-obsidian-950 border border-gold-800 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-gold-500 transition-colors"
               />
             </div>
 
             {/* Submit search */}
             <button
               type="submit"
-              className="gold-gradient-bg text-obsidian-950 font-bold uppercase tracking-wider text-xs py-3.5 rounded-lg shadow shadow-gold-500/10 hover:shadow-gold-500/30 hover:scale-[1.02] transition-all"
+              className="bg-gold-500 text-obsidian-950 font-bold uppercase tracking-wider text-xs py-3.5 rounded-lg shadow shadow-gold-500/10 hover:shadow-gold-500/30 hover:scale-[1.02] transition-all"
             >
               Apply Filter
             </button>
@@ -261,7 +261,7 @@ export default function ExploreProperties() {
                   placeholder="Min"
                   value={minPrice}
                   onChange={(e) => setMinPrice(e.target.value)}
-                  className="bg-obsidian-950 border border-gray-800 rounded px-2.5 py-1.5 text-xs w-28 focus:outline-none focus:border-gold-500"
+                  className="bg-obsidian-950 border border-gold-800 rounded px-2.5 py-1.5 text-xs w-28 focus:outline-none focus:border-gold-500"
                 />
               </div>
 
@@ -273,7 +273,7 @@ export default function ExploreProperties() {
                   placeholder="Max"
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(e.target.value)}
-                  className="bg-obsidian-950 border border-gray-800 rounded px-2.5 py-1.5 text-xs w-36 focus:outline-none focus:border-gold-500"
+                  className="bg-obsidian-950 border border-gold-800 rounded px-2.5 py-1.5 text-xs w-36 focus:outline-none focus:border-gold-500"
                 />
               </div>
 
@@ -311,8 +311,8 @@ export default function ExploreProperties() {
                 onClick={() => setCategory(cat.value)}
                 className={`px-4 py-2 rounded text-xs font-bold uppercase tracking-wider transition-all border ${
                   category === cat.value
-                    ? 'gold-gradient-bg text-obsidian-950 border-gold-500 shadow-md shadow-gold-500/10'
-                    : 'bg-obsidian-950 text-gray-400 border-gray-800 hover:text-gold-500 hover:border-gold-500/30'
+                    ? 'bg-gold-500 text-obsidian-950 border-gold-500 shadow-md shadow-gold-500/10'
+                    : 'bg-obsidian-950 text-gray-400 border-gold-800 hover:text-gold-500 hover:border-gold-500/30'
                 }`}
               >
                 {cat.name}
@@ -332,11 +332,11 @@ export default function ExploreProperties() {
             <SlidersHorizontal className="h-12 w-12 text-gold-500/40 mx-auto" />
             <h3 className="text-lg font-bold text-white uppercase tracking-wider">No Properties Matched</h3>
             <p className="text-gray-500 text-xs max-w-xs mx-auto">
-              We couldn\'t find any properties matching your current filter set. Try adjusting your price ranges or category tabs.
+              We couldn't find any properties matching your current filter set. Try adjusting your price ranges or category tabs.
             </p>
             <button
               onClick={clearFilters}
-              className="gold-gradient-bg text-obsidian-950 font-bold uppercase tracking-wider text-xs px-6 py-2.5 rounded shadow shadow-gold-500/10 hover:shadow-gold-500/20"
+              className="bg-gold-500 text-obsidian-950 font-bold uppercase tracking-wider text-xs px-6 py-2.5 rounded shadow shadow-gold-500/10 hover:shadow-gold-500/20"
             >
               Reset Search
             </button>

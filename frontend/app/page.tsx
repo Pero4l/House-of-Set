@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PropertyCard from '@/components/PropertyCard';
@@ -92,7 +93,7 @@ export default function Home() {
             alt="Luxury Mansion Backdrop" 
             className="w-full h-full object-cover brightness-[0.25]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
+          <div className="absolute inset-0  "></div>
         </div>
 
         {/* Hero Content */}
@@ -102,9 +103,9 @@ export default function Home() {
               Plateau State • Nigeria • Scale-Ready
             </span>
             <h1 className="text-4xl sm:text-6xl font-serif font-extrabold tracking-tight text-white leading-tight">
-              The Apex of <span className="gold-gradient-text">Luxury Real Estate</span>
+              The Apex of <span className="">Luxury Real Estate</span>
             </h1>
-            <p className="text-gray-400 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed font-light">
+            <p className="text-gray-200 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed font-light">
               Discover audited, verified premium residences, gold shortlet apartments, fertile farmlands, and secure commercial spaces in Jos, under absolute administrative protection.
             </p>
           </div>
@@ -122,7 +123,7 @@ export default function Home() {
                   placeholder="Rayfield, Bukuru, Lamingo..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full bg-obsidian-950 border border-gray-800 rounded-lg pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-gold-500 transition-colors"
+                  className="w-full bg-obsidian-950 border border-obsidian-700 rounded-lg pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-gold-500 transition-colors"
                 />
               </div>
 
@@ -132,7 +133,7 @@ export default function Home() {
                   name="category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full bg-obsidian-950 border border-gray-800 rounded-lg px-4 py-3 text-sm text-gray-400 focus:outline-none focus:border-gold-500 transition-colors"
+                  className="w-full bg-obsidian-950 border border-obsidian-700 rounded-lg px-4 py-3 text-sm text-gray-400 focus:outline-none focus:border-gold-500 transition-colors"
                 >
                   <option value="">All Portfolios</option>
                   <option value="Apartment">Apartment for Rent</option>
@@ -147,7 +148,7 @@ export default function Home() {
               {/* Submit CTA */}
               <button 
                 type="submit"
-                className="w-full gold-gradient-bg text-obsidian-950 font-bold uppercase tracking-wider text-xs py-3.5 rounded-lg shadow shadow-gold-500/20 hover:shadow-gold-500/40 hover:scale-[1.02] transition-all flex items-center justify-center space-x-2"
+                className="w-full bg-gold-500 text-obsidian-950 font-bold uppercase tracking-wider text-xs py-3.5 rounded-lg shadow shadow-gold-500/20 hover:shadow-gold-500/40 hover:scale-[1.02] transition-all flex items-center justify-center space-x-2"
               >
                 <span>Search Properties</span>
                 <ArrowRight className="h-4 w-4" />
@@ -160,15 +161,15 @@ export default function Home() {
           <div className="flex flex-wrap justify-center gap-8 sm:gap-16 pt-8 text-center">
             <div>
               <div className="text-2xl sm:text-3xl font-serif font-extrabold text-gold-500">100%</div>
-              <div className="text-[10px] sm:text-xs uppercase tracking-wider text-gray-500 font-semibold">Audited Set Listings</div>
+              <div className="text-[10px] sm:text-xs uppercase tracking-wider text-gray-200 font-semibold">Audited Set Listings</div>
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-serif font-extrabold text-gold-500">₦2B+</div>
-              <div className="text-[10px] sm:text-xs uppercase tracking-wider text-gray-500 font-semibold">Mediated Transactions</div>
+              <div className="text-[10px] sm:text-xs uppercase tracking-wider text-gray-200 font-semibold">Mediated Transactions</div>
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-serif font-extrabold text-gold-500">24/7</div>
-              <div className="text-[10px] sm:text-xs uppercase tracking-wider text-gray-500 font-semibold">Security Mediation Desk</div>
+              <div className="text-[10px] sm:text-xs uppercase tracking-wider text-gray-200 font-semibold">Security Mediation Desk</div>
             </div>
           </div>
 
@@ -182,7 +183,7 @@ export default function Home() {
           {/* Visual card */}
           <div className="relative group">
             <div className="absolute -inset-1 bg-gradient-to-r from-gold-500 to-emerald-800 rounded-2xl blur opacity-10 group-hover:opacity-20 transition duration-1000"></div>
-            <div className="relative overflow-hidden rounded-2xl border border-gold-500/10 shadow-2xl bg-obsidian-950">
+            <div className="relative overflow-hidden rounded-2xl border border-obsidian-700 shadow-2xl bg-obsidian-900">
               <img 
                 src="https://images.unsplash.com/photo-1599740831114-550a25e2197d?auto=format&fit=crop&w=1200&q=80" 
                 alt="Plateau Rocky Landscapes" 
@@ -193,36 +194,36 @@ export default function Home() {
 
           {/* Story telling block */}
           <div className="space-y-6">
-            <span className="text-gold-500 font-bold uppercase tracking-wider text-xs px-2.5 py-1 rounded bg-gold-500/5 border border-gold-500/20">
+            <span className="text-gold-500 font-bold uppercase tracking-wider text-xs px-2.5 py-1 mb-2 rounded bg-gold-500/5 border border-gold-500/20">
               Initial Geographic Anchor
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-extrabold tracking-tight text-white">
+            <h2 className="text-3xl mt-4 sm:text-4xl font-serif font-extrabold tracking-tight text-foreground">
               Jos: The Highlands of Plateau State
             </h2>
             <p className="text-gray-400 leading-relaxed font-light">
-              Blessed with Nigeria\'s most temperate microclimate, breathtaking rock formations, and sweeping agricultural valleys, Jos has emerged as an exclusive residential, agricultural, and tourism hotspot. 
+              Blessed with Nigeria's most temperate microclimate, breathtaking rock formations, and sweeping agricultural valleys, Jos has emerged as an exclusive residential, agricultural, and tourism hotspot. 
             </p>
             <p className="text-gray-400 leading-relaxed font-light">
-              From the luxurious, secure estates of **Rayfield**, to the bustling development of **Bukuru** and the sweeping commercial potentials of **Lamingo**, House of Set is the proud gatekeeper to this rich, developing highland region.
+              From the luxurious, secure estates of <b>Rayfield</b>, to the bustling development of <b>Bukuru</b> and the sweeping commercial potentials of <b>Lamingo</b>, House of Set is the proud gatekeeper to this rich, developing highland region.
             </p>
             
             <div className="grid grid-cols-2 gap-6 pt-4">
-              <div className="flex items-start space-x-3">
+              <div className="flex items-start space-x-3 bg-black/5 border border-white/10 rounded-lg p-3">
                 <div className="h-9 w-9 rounded-lg bg-emerald-950/40 border border-emerald-900/30 flex items-center justify-center text-emerald-400 flex-shrink-0">
                   <Landmark className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">Fertile Highlands</h4>
+                  <h4 className="text-sm font-bold text-foreground">Fertile Highlands</h4>
                   <p className="text-xs text-gray-500">Perfect soil for high-yield farming.</p>
                 </div>
               </div>
               
-              <div className="flex items-start space-x-3">
-                <div className="h-9 w-9 rounded-lg bg-gold-950/40 border border-gold-900/30 flex items-center justify-center text-gold-500 flex-shrink-0">
+              <div className="flex items-start space-x-3 bg-black/5 border border-white/10 rounded-lg p-3">
+                <div className="h-9 w-9 rounded-lg   flex items-center justify-center text-gold-500 flex-shrink-0">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">Rayfield Elite Status</h4>
+                  <h4 className="text-sm font-bold text-foreground">Rayfield Elite Status</h4>
                   <p className="text-xs text-gray-500">Top-tier secure residential living.</p>
                 </div>
               </div>
@@ -236,15 +237,15 @@ export default function Home() {
       <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
           <div className="space-y-3">
-            <h2 className="text-3xl font-serif font-extrabold tracking-tight text-white">
+            <h2 className="text-3xl font-serif font-extrabold tracking-tight text-foreground">
               Featured Set Listings
             </h2>
             <p className="text-gray-500 max-w-lg text-sm font-light leading-relaxed">
               Curated audit portfolios in Plateau State. Exquisitely designed structures, certified farmlands, and secure plots ready for transaction.
             </p>
           </div>
-          <Link 
-            href="/properties" 
+          <Link
+            href="/properties"
             className="flex items-center space-x-1 text-sm font-semibold text-gold-500 hover:text-gold-400 mt-4 sm:mt-0 group"
           >
             <span>Browse Portfolios</span>
@@ -275,7 +276,7 @@ export default function Home() {
             <span className="text-gold-500 font-bold uppercase tracking-widest text-xs">
               Zero Direct Landlord Communication
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-extrabold tracking-tight text-white">
+            <h2 className="text-3xl sm:text-4xl font-serif font-extrabold tracking-tight text-foreground">
               House of Set Centralized Mediation
             </h2>
             <p className="text-gray-400 max-w-xl mx-auto text-sm font-light">
@@ -286,15 +287,15 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
             <div className="glass-panel p-8 rounded-xl space-y-4">
               <div className="h-10 w-10 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-950 font-bold">1</div>
-              <h3 className="text-base font-bold text-white uppercase tracking-wider">Audited Listings</h3>
+              <h3 className="text-base font-bold text-foreground uppercase tracking-wider">Audited Listings</h3>
               <p className="text-xs text-gray-500 leading-relaxed">
                 Every property page, block of land, or agricultural tract is audited internally and documents verified before publication. Zero scam risk.
               </p>
             </div>
-            
+
             <div className="glass-panel p-8 rounded-xl space-y-4">
               <div className="h-10 w-10 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-950 font-bold">2</div>
-              <h3 className="text-base font-bold text-white uppercase tracking-wider">Audited Financials</h3>
+              <h3 className="text-base font-bold text-foreground uppercase tracking-wider">Audited Financials</h3>
               <p className="text-xs text-gray-500 leading-relaxed">
                 Rent, buying agreements, and shortlet reservations occur over encrypted platform rails. Funds are held secure and disbursed safely.
               </p>
@@ -302,7 +303,7 @@ export default function Home() {
 
             <div className="glass-panel p-8 rounded-xl space-y-4">
               <div className="h-10 w-10 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-950 font-bold">3</div>
-              <h3 className="text-base font-bold text-white uppercase tracking-wider">24/7 Messaging Shield</h3>
+              <h3 className="text-base font-bold text-foreground uppercase tracking-wider">24/7 Messaging Shield</h3>
               <p className="text-xs text-gray-500 leading-relaxed">
                 Chat securely with administrative desk managers. Issues, maintenance requests, and transactional updates are resolved inside our secure system.
               </p>
@@ -315,9 +316,9 @@ export default function Home() {
       <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
         <div className="glass-panel border-gold-500/20 rounded-2xl p-12 text-center space-y-8 relative overflow-hidden shadow-2xl">
           <div className="absolute top-0 right-0 h-48 w-48 rounded-full gold-gradient-bg opacity-5 blur-3xl"></div>
-          
+
           <div className="space-y-4 relative z-10">
-            <h2 className="text-3xl font-serif font-extrabold tracking-tight text-white">
+            <h2 className="text-3xl font-serif font-extrabold tracking-tight text-foreground">
               Secure Your Portion of the Highlands Today
             </h2>
             <p className="text-gray-400 max-w-md mx-auto text-sm leading-relaxed font-light">
@@ -326,15 +327,15 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
-            <Link 
+            <Link
               href="/register"
               className="w-full sm:w-auto gold-gradient-bg text-obsidian-950 font-bold uppercase tracking-wider text-xs px-8 py-3.5 rounded shadow shadow-gold-500/25 hover:shadow-gold-500/40 hover:scale-[1.03] transition-all"
             >
               Register Account
             </Link>
-            <Link 
+            <Link
               href="/properties"
-              className="w-full sm:w-auto border border-gray-700 bg-obsidian-900/50 text-gray-300 hover:text-white hover:border-gold-500/30 transition-all font-bold uppercase tracking-wider text-xs px-8 py-3.5 rounded"
+              className="w-full sm:w-auto border border-obsidian-700 bg-white text-gray-500 hover:text-gold-500 hover:border-gold-500 transition-all font-bold uppercase tracking-wider text-xs px-8 py-3.5 rounded"
             >
               Explore Listings
             </Link>

@@ -51,7 +51,7 @@ export default function Navbar() {
           {/* Brand Logo */}
           <div className="flex-shrink-0 flex items-center">
             <Link href="/" className="flex items-center space-x-2">
-              <span className="text-2xl font-serif font-extrabold tracking-wider gold-gradient-text">
+              <span className="text-2xl font-serif font-extrabold tracking-wider text-gold-700">
                 HOUSE OF SET
               </span>
               <span className="h-2 w-2 rounded-full gold-gradient-bg shadow-sm shadow-gold-500"></span>

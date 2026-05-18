@@ -15,10 +15,10 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "House of Set | Luxury Real Estate & Properties in Nigeria",
+  title: "House of Set",
   description: "Discover verified high-end properties, rent premium apartments, book gold shortlets/vacation stays, rent rich farmlands, and buy exclusive lands and houses in Plateau State and across Nigeria. Your trusted property marketplace.",
   keywords: "house of set, real estate plateau state, jos apartments, buy land jos, rent farmland plateau, luxury properties nigeria, shortlet jos",
-  authors: [{ name: "House of Set Admin" }],
+  authors: [{ name: "Dev PTB" }],
   icons: {
     icon: "/favicon.ico",
   }
