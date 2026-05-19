@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { BarChart3, TrendingUp, Users, Home, CreditCard, DollarSign, ArrowUpRight, Plus, CheckCircle, Clock } from 'lucide-react';
 
 const FALLBACK_METRICS = {
@@ -67,6 +67,7 @@ const FALLBACK_METRICS = {
 };
 
 export default function AdminOverview() {
+  const router = useRouter();
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
@@ -114,33 +115,33 @@ export default function AdminOverview() {
   }).format(metrics.totalRevenue);
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-10 animate-fadeIn">
       
       {/* Title brief */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-2xl font-serif font-extrabold text-white uppercase tracking-wider">Analytics Overview</h1>
-          <p className="text-xs text-gray-500 font-light">
+          <h1 className="text-2xl font-serif font-extrabold text-gold-700 uppercase tracking-wider">Analytics Overview</h1>
+          <p className="text-sm text-gray-500 font-light">
             Monitor verified portfolios, audit transactions pipelines, and manage registered Plateau platform members.
           </p>
         </div>
         
         {/* Create listings prompt */}
-        <Link
-          href="/admin/properties"
-          className="w-fit gold-gradient-bg text-obsidian-950 text-xs font-bold uppercase tracking-wider px-5 py-3 rounded shadow shadow-gold-500/10 hover:shadow-gold-500/25 hover:scale-[1.01] transition-all flex items-center space-x-1.5"
+        <button
+          onClick={() => router.push('/admin/properties')}
+          className="w-fit bg-gold-500 text-obsidian-950 text-xs font-bold uppercase tracking-wider px-5 py-3 rounded shadow shadow-gold-500/10 hover:shadow-gold-500/25 hover:scale-[1.01] transition-all flex items-center space-x-1.5 cursor-pointer"
         >
           <Plus className="h-4 w-4 stroke-[3]" />
           <span>Post New Listing</span>
-        </Link>
+        </button>
       </div>
 
       {/* Numerical Metrics Cards grid */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         
         {/* Revenue */}
-        <div className="glass-panel border-gold-500/20 p-6 rounded-2xl space-y-4 shadow-lg relative overflow-hidden">
-          <div className="absolute top-0 right-0 h-24 w-24 rounded-full gold-gradient-bg opacity-5 blur-2xl"></div>
+        <div className="glass-panel border-gold-500/20 p-6 rounded-2xl space-y-4 shadow-lg relative overflow-hidden hover:border-gold-500/30 hover:scale-[1.02] transition-all duration-300">
+          <div className="absolute top-0 right-0 h-24 w-24 rounded-full bg-gold-500 opacity-5 blur-2xl"></div>
           <div className="flex items-center justify-between text-gold-500">
             <span className="text-[10px] uppercase font-bold tracking-widest">Mediated Revenue</span>
             <DollarSign className="h-5 w-5" />
@@ -155,8 +156,8 @@ export default function AdminOverview() {
         </div>
 
         {/* Users */}
-        <div className="glass-panel p-6 rounded-2xl space-y-4 shadow-lg">
-          <div className="flex items-center justify-between text-gray-400">
+        <div className="glass-panel border border-gold-500/5 hover:border-gold-500/20 p-6 rounded-2xl space-y-4 shadow-lg hover:scale-[1.02] transition-all duration-300">
+          <div className="flex items-center justify-between text-gold-500/80">
             <span className="text-[10px] uppercase font-bold tracking-widest">Active Clients</span>
             <Users className="h-5 w-5" />
           </div>
@@ -167,8 +168,8 @@ export default function AdminOverview() {
         </div>
 
         {/* Listings */}
-        <div className="glass-panel p-6 rounded-2xl space-y-4 shadow-lg">
-          <div className="flex items-center justify-between text-gray-400">
+        <div className="glass-panel border border-gold-500/5 hover:border-gold-500/20 p-6 rounded-2xl space-y-4 shadow-lg hover:scale-[1.02] transition-all duration-300">
+          <div className="flex items-center justify-between text-gold-500/80">
             <span className="text-[10px] uppercase font-bold tracking-widest">Vetted Listings</span>
             <Home className="h-5 w-5" />
           </div>
@@ -179,8 +180,8 @@ export default function AdminOverview() {
         </div>
 
         {/* Transactions */}
-        <div className="glass-panel p-6 rounded-2xl space-y-4 shadow-lg">
-          <div className="flex items-center justify-between text-gray-400">
+        <div className="glass-panel border border-gold-500/5 hover:border-gold-500/20 p-6 rounded-2xl space-y-4 shadow-lg hover:scale-[1.02] transition-all duration-300">
+          <div className="flex items-center justify-between text-gold-500/80">
             <span className="text-[10px] uppercase font-bold tracking-widest">Audited Inquiries</span>
             <CreditCard className="h-5 w-5" />
           </div>
@@ -196,7 +197,7 @@ export default function AdminOverview() {
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         
         {/* Left distribution: Portfolios */}
-        <div className="glass-panel p-6 rounded-xl space-y-6">
+        <div className="glass-panel p-6 rounded-xl space-y-6 border border-gold-500/5">
           <h3 className="text-xs font-bold uppercase tracking-wider text-gold-500 flex items-center space-x-1.5">
             <Home className="h-4 w-4" />
             <span>Listing Portfolios Allocation</span>
@@ -214,7 +215,7 @@ export default function AdminOverview() {
                   </div>
                   <div className="h-2 bg-obsidian-950 rounded-full overflow-hidden border border-gray-900">
                     <div 
-                      className="h-full gold-gradient-bg rounded-full transition-all duration-1000" 
+                      className="h-full bg-gold-500 rounded-full transition-all duration-1000" 
                       style={{ width: `${pct}%` }}
                     ></div>
                   </div>
@@ -225,7 +226,7 @@ export default function AdminOverview() {
         </div>
 
         {/* Right distribution: Transactions */}
-        <div className="glass-panel p-6 rounded-xl space-y-6">
+        <div className="glass-panel p-6 rounded-xl space-y-6 border border-gold-500/5">
           <h3 className="text-xs font-bold uppercase tracking-wider text-gold-500 flex items-center space-x-1.5">
             <CreditCard className="h-4 w-4" />
             <span>Mediation Pipelines Audit</span>
@@ -248,7 +249,7 @@ export default function AdminOverview() {
                   <div className="h-2 bg-obsidian-950 rounded-full overflow-hidden border border-gray-900">
                     <div 
                       className={`h-full rounded-full transition-all duration-1000 ${
-                        isApproved ? 'bg-emerald-500' : isPending ? 'gold-gradient-bg' : 'bg-red-500'
+                        isApproved ? 'bg-emerald-500' : isPending ? 'bg-gold-500' : 'bg-red-500'
                       }`}
                       style={{ width: `${pct}%` }}
                     ></div>
@@ -265,16 +266,16 @@ export default function AdminOverview() {
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
         {/* Left 2 cols: Recent audits */}
-        <div className="lg:col-span-2 glass-panel p-6 rounded-xl space-y-6">
+        <div className="lg:col-span-2 glass-panel p-6 rounded-xl space-y-6 border border-gold-500/5">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold uppercase tracking-wider text-gold-500">Recent Transaction Audits</h3>
-            <Link 
-              href="/admin/transactions" 
+            <button 
+              onClick={() => router.push('/admin/transactions')} 
               className="text-[10px] font-bold uppercase text-gray-400 hover:text-gold-500 flex items-center space-x-0.5"
             >
               <span>Audit Panel</span>
               <ArrowUpRight className="h-3 w-3" />
-            </Link>
+            </button>
           </div>
 
           <div className="divide-y divide-gray-900">
@@ -286,7 +287,7 @@ export default function AdminOverview() {
               }).format(tx.totalAmount);
 
               return (
-                <div key={tx.id} className="py-4 flex items-center justify-between text-xs gap-4 first:pt-0 last:pb-0">
+                <div key={tx.id} className="py-4 flex items-center justify-between text-xs gap-4 first:pt-0 last:pb-0 border-gray-900/60">
                   <div className="space-y-1 overflow-hidden">
                     <h4 className="font-bold text-white truncate max-w-[240px] sm:max-w-[340px]">{tx.property.title}</h4>
                     <p className="text-[10px] text-gray-500 font-light">
@@ -296,7 +297,7 @@ export default function AdminOverview() {
 
                   <div className="text-right flex-shrink-0 space-y-1">
                     <div className="font-bold text-gold-500">{formattedTotal}</div>
-                    <span className={`inline-block text-[9px] font-semibold uppercase px-2 py-0.5 rounded border ${
+                    <span className={`inline-block text-[9px] font-bold uppercase px-2.5 py-0.5 rounded border ${
                       tx.status === 'Approved' 
                         ? 'border-emerald-500/20 text-emerald-400 bg-emerald-950/20' 
                         : 'border-gold-500/20 text-gold-500 bg-gold-500/5'
@@ -311,13 +312,13 @@ export default function AdminOverview() {
         </div>
 
         {/* Right 1 col: Recent users */}
-        <div className="glass-panel p-6 rounded-xl space-y-6">
+        <div className="glass-panel p-6 rounded-xl space-y-6 border border-gold-500/5">
           <h3 className="text-xs font-bold uppercase tracking-wider text-gold-500">New Client Registry</h3>
 
           <div className="space-y-4">
             {recentUsers.map((usr: any) => (
-              <div key={usr.id} className="flex items-center space-x-3 text-xs">
-                <div className="h-8 w-8 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-950 font-bold uppercase text-[10px]">
+              <div key={usr.id} className="flex items-center space-x-3 text-xs border-b border-gray-900/60 pb-3 last:border-b-0 last:pb-0">
+                <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-obsidian-950 font-bold uppercase text-[10px]">
                   {usr.name.substring(0, 2)}
                 </div>
                 <div className="overflow-hidden">

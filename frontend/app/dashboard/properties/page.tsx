@@ -165,8 +165,8 @@ export default function DashboardPropertiesPage() {
       
       {/* Header brief */}
       <div className="space-y-1">
-        <h1 className="text-2xl font-serif font-extrabold text-white uppercase tracking-wider">Browse Portfolios</h1>
-        <p className="text-xs text-gray-500 font-light">
+        <h1 className="text-2xl font-serif font-extrabold text-gold-700 uppercase tracking-wider">Browse Portfolios</h1>
+        <p className="text-sm text-gray-500 font-light">
           Traverse premium, physically audited properties. Select listing sections to book stay cycles or farmland leases.
         </p>
       </div>
@@ -182,7 +182,7 @@ export default function DashboardPropertiesPage() {
             placeholder="Search by title or district..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-obsidian-950 border border-gray-850 rounded-lg pl-9 pr-4 py-2 text-xs focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
+            className="w-full bg-obsidian-950 border border-gold-500/20 rounded-lg pl-9 pr-4 py-2 text-xs focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
           />
         </div>
 
@@ -194,11 +194,11 @@ export default function DashboardPropertiesPage() {
               onClick={() => setActiveCategory(cat)}
               className={`px-4 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider transition-all border ${
                 activeCategory === cat
-                  ? 'gold-gradient-bg text-obsidian-950 border-gold-500 shadow shadow-gold-500/10'
-                  : 'bg-transparent text-gray-400 border-gray-900 hover:text-gold-500 hover:bg-obsidian-900/50'
+                  ? 'bg-gold-500 text-obsidian-950 border-gold-500 shadow shadow-gold-500/10'
+                  : 'bg-transparent text-gray-400 border-gold-500/50 hover:text-gold-500 hover:bg-obsidian-900/50'
               }`}
             >
-              {cat === 'All' ? 'All Portfolios' : `${cat}s`}
+              {cat === 'All' ? 'All' : `${cat}s`}
             </button>
           ))}
         </div>
@@ -242,11 +242,12 @@ export default function DashboardPropertiesPage() {
                   
                   {/* Verified badge tag */}
                   {p.verified && (
-                    <span className="absolute top-3 left-3 bg-gold-500 text-obsidian-950 px-2 py-0.5 rounded text-[8px] font-extrabold uppercase tracking-widest shadow flex items-center space-x-1 border border-gold-400">
-                      <ShieldCheck className="h-3 w-3 stroke-[2.5]" />
-                      <span>Set Verified</span>
-                    </span>
+                    <div className="absolute top-4 left-4 bg-obsidian-950/80 backdrop-blur-md border border-gold-500/30 text-gold-500 text-xs font-semibold px-2.5 py-1 rounded-full flex items-center space-x-1 shadow">
+                      <ShieldCheck className="h-3.5 w-3.5 fill-gold-500/10" />
+                      <span>Verified Set</span>
+                    </div>
                   )}
+
 
                   {/* Pricing sticker */}
                   <span className="absolute bottom-3 right-3 bg-obsidian-950/80 backdrop-blur-sm text-gold-500 px-3 py-1 rounded text-xs font-extrabold tracking-tight border border-gold-500/10">
@@ -261,20 +262,20 @@ export default function DashboardPropertiesPage() {
                     <span className="text-[9px] font-extrabold uppercase tracking-widest text-gold-500">
                       {p.category}
                     </span>
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider line-clamp-1">
+                    <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider line-clamp-1 pt-1">
                       {p.title}
                     </h3>
-                    <div className="flex items-center space-x-1 text-[10px] text-gray-500">
-                      <MapPin className="h-3 w-3 text-gold-500/60" />
+                    <div className="flex items-center space-x-1 text-[11px] text-gray-500 pt-1">
+                      <MapPin className="h-4 w-4 text-gold-500/60" />
                       <span>{p.location}</span>
                     </div>
                   </div>
 
                   {/* Call-to-actions */}
-                  <div className="flex items-center space-x-2 pt-2 border-t border-gray-900/60">
+                  <div className="flex items-center space-x-2 pt-2 border-t border-gray-200">
                     <button
                       onClick={() => setSelectedProperty(p)}
-                      className="flex-1 bg-obsidian-900 border border-gray-850 hover:border-gold-500/20 text-gray-300 hover:text-white py-2 rounded text-[10px] font-bold uppercase tracking-wider transition-all text-center"
+                      className="flex-1 bg-obsidian-900 border border-gold-500/20 hover:border-gold-500/20 text-gray-300 hover:text-white hover:bg-gold-500 py-2 rounded text-[10px] font-bold uppercase tracking-wider transition-all text-center"
                     >
                       Audit Details
                     </button>
@@ -347,7 +348,7 @@ export default function DashboardPropertiesPage() {
                 <div className="grid grid-cols-2 gap-2 text-gray-400">
                   {selectedProperty.features.map((item: string, idx: number) => (
                     <div key={idx} className="flex items-center space-x-2 bg-obsidian-950/40 border border-gray-900 rounded p-2">
-                      <div className="h-1.5 w-1.5 rounded-full gold-gradient-bg"></div>
+                      <div className="h-1.5 w-1.5 rounded-full bg-gold-500"></div>
                       <span className="truncate">{item}</span>
                     </div>
                   ))}
@@ -366,7 +367,7 @@ export default function DashboardPropertiesPage() {
                     <button
                       onClick={() => handleBooking(selectedProperty)}
                       disabled={bookingLoading}
-                      className="gold-gradient-bg text-obsidian-950 py-3 rounded-lg shadow shadow-gold-500/10 hover:shadow-gold-500/35 font-bold uppercase text-[10px] tracking-wider flex items-center justify-center space-x-1.5"
+                      className="bg-gold-500 text-obsidian-950 py-3 rounded-lg shadow shadow-gold-500/10 hover:shadow-gold-500/35 font-bold uppercase text-[10px] tracking-wider flex items-center justify-center space-x-1.5"
                     >
                       {bookingLoading ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />

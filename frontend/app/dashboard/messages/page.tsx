@@ -76,7 +76,6 @@ export default function MessagesPage() {
   }, []);
 
   useEffect(() => {
-    // Auto-scroll to bottom of conversation feed on new messages
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
@@ -161,26 +160,26 @@ export default function MessagesPage() {
   };
 
   return (
-    <div className="space-y-8 h-[calc(100vh-8rem)] flex flex-col justify-between">
+    <div className="space-y-8 h-[calc(100vh-8rem)] flex flex-col justify-between animate-fadeIn">
       
       {/* Header Info */}
       <div className="space-y-1">
-        <h1 className="text-2xl font-serif font-extrabold text-white uppercase tracking-wider">Administrative Chats</h1>
-        <p className="text-xs text-gray-500 font-light">
+        <h1 className="text-2xl font-serif font-extrabold text-gold-700 uppercase tracking-wider">Administrative Chats</h1>
+        <p className="text-sm text-gray-500 font-light">
           Chat securely with platform administrators. Zero direct landlord communications.
         </p>
       </div>
 
       {/* Main split applet */}
-      <div className="flex-1 glass-panel rounded-2xl flex flex-col justify-between overflow-hidden shadow-2xl relative">
+      <div className="flex-1 glass-panel rounded-2xl flex flex-col justify-between overflow-hidden shadow-2xl relative border border-gold-500/5 hover:border-gold-500/10 transition-all">
         
         {/* Chat head banner */}
-        <div className="p-4 bg-obsidian-900 border-b border-gray-900 flex items-center justify-between z-10">
+        <div className="p-4 bg-obsidian-900 border-b border-gray-900/60 flex items-center justify-between z-10">
           <div className="flex items-center space-x-3">
-            <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></div>
+            <div className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
             <div>
-              <h3 className="text-xs font-bold text-white uppercase tracking-wider">Central Mediation Desk</h3>
-              <p className="text-[10px] text-gray-500">Average response: &lt; 15 mins</p>
+              <h3 className="text-xs font-bold text- uppercase tracking-wider">Central Mediation Desk</h3>
+              <p className="text-[11px] text-gray-500">Average response: &lt; 4 mins</p>
             </div>
           </div>
           
@@ -191,7 +190,7 @@ export default function MessagesPage() {
         </div>
 
         {/* Messaging bubble container */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-obsidian-950/40">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-obsidian-950/40 scrollbar-thin">
           {loading ? (
             <div className="h-full flex items-center justify-center">
               <div className="h-6 w-6 rounded-full border-2 border-gold-500 border-t-transparent animate-spin"></div>
@@ -207,8 +206,8 @@ export default function MessagesPage() {
                 >
                   <div className={`max-w-[85%] sm:max-w-[80%] rounded-xl p-3.5 text-xs shadow-md border ${
                     isAdmin 
-                      ? 'bg-obsidian-900 text-gray-300 border-gray-900 rounded-bl-none' 
-                      : 'gold-gradient-bg text-obsidian-950 border-gold-500 rounded-br-none font-medium'
+                      ? 'bg-obsidian-900 text-gray-500 border-gold-900/60 rounded-bl-none' 
+                      : 'bg-gold-500 text-obsidian-950 border-gold-500 rounded-br-none font-semibold'
                   }`}>
                     
                     {/* Content */}
@@ -246,14 +245,14 @@ export default function MessagesPage() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             disabled={sending}
-            className="flex-1 bg-obsidian-950 border border-gray-850 rounded-lg px-3 py-2.5 text-xs focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
+            className="flex-1 bg-obsidian-950 border border-gold-500/20 rounded-lg px-3 py-2.5 text-xs focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
           />
 
           {/* Send trigger */}
           <button
             type="submit"
             disabled={!input.trim() || sending}
-            className="gold-gradient-bg text-obsidian-950 p-2.5 rounded-lg shadow shadow-gold-500/10 hover:shadow-gold-500/35 hover:scale-[1.02] disabled:opacity-50 disabled:scale-100 disabled:shadow-none transition-all flex items-center justify-center"
+            className="bg-gold-500 text-obsidian-950 p-2.5 rounded-lg shadow shadow-gold-500/10 hover:shadow-gold-500/35 hover:scale-[1.02] disabled:opacity-50 disabled:scale-100 disabled:shadow-none transition-all flex items-center justify-center"
           >
             {sending ? (
               <Loader2 className="h-4 w-4 animate-spin" />

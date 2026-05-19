@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Mail, Lock, ShieldCheck, Eye, EyeOff, Loader2 } from 'lucide-react';
 
@@ -23,7 +22,7 @@ export default function Login() {
         if (user.role === 'Admin') {
           router.push('/admin/overview');
         } else {
-          router.push('/dashboard/profile');
+          router.push('/dashboard/properties');
         }
       } catch (e) {
         localStorage.clear();
@@ -104,17 +103,20 @@ export default function Login() {
     <div className="min-h-screen bg-obsidian-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 px-4 relative">
       
       {/* Backdrop luxury shapes */}
-      <div className="absolute top-0 left-0 w-80 h-80 rounded-full gold-gradient-bg opacity-5 blur-3xl z-0"></div>
-      <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full gold-gradient-bg opacity-5 blur-3xl z-0"></div>
+      <div className="absolute top-0 left-0 w-80 h-80 rounded-full bg-gold-500 opacity-5 blur-3xl z-0"></div>
+      <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-gold-500 opacity-5 blur-3xl z-0"></div>
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10 text-center space-y-4">
-        <Link href="/" className="inline-flex items-center space-x-2">
-          <span className="text-2xl font-serif font-extrabold tracking-wider gold-gradient-text">
+        <div 
+          onClick={() => router.push('/')} 
+          className="inline-flex items-center space-x-2 cursor-pointer"
+        >
+          <span className="text-2xl font-serif font-extrabold tracking-wider text-gold-700">
             HOUSE OF SET
           </span>
-          <span className="h-2 w-2 rounded-full gold-gradient-bg"></span>
-        </Link>
-        <h2 className="text-xl sm:text-2xl font-serif font-extrabold text-white tracking-tight">
+          <span className="h-2 w-2 rounded-full bg-gold-500"></span>
+        </div>
+        <h2 className="text-xl sm:text-2xl font-serif font-extrabold text-gray-400 tracking-tight">
           Sign In to Administrative Platform
         </h2>
       </div>
@@ -141,7 +143,7 @@ export default function Login() {
                   placeholder="e.g. client@houseofset.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-obsidian-950 border border-gray-800 rounded-lg pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
+                  className="w-full bg-obsidian-950 border border-gold-500/20 rounded-lg pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
                 />
               </div>
             </div>
@@ -150,12 +152,12 @@ export default function Login() {
             <div className="space-y-1">
               <div className="flex justify-between items-center">
                 <label className="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Password</label>
-                <Link 
-                  href="/forgot-password" 
-                  className="text-[10px] text-gold-500/80 hover:text-gold-500 hover:underline uppercase font-bold"
+                <div 
+                  onClick={() => router.push('/forgot-password')} 
+                  className="text-[10px] text-gold-500/80 hover:text-gold-500 hover:underline uppercase font-bold cursor-pointer"
                 >
                   Forgot Password?
-                </Link>
+                </div>
               </div>
               <div className="relative flex items-center">
                 <Lock className="absolute left-3.5 h-4 w-4 text-gold-500/80" />
@@ -165,7 +167,7 @@ export default function Login() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-obsidian-950 border border-gray-800 rounded-lg pl-10 pr-10 py-3 text-sm focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
+                  className="w-full bg-obsidian-950 border border-gold-500/20 rounded-lg pl-10 pr-10 py-3 text-sm focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
                 />
                 <button
                   type="button"
@@ -181,7 +183,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full gold-gradient-bg text-obsidian-950 font-bold uppercase tracking-wider text-xs py-3.5 rounded-lg shadow shadow-gold-500/10 hover:shadow-gold-500/25 hover:scale-[1.01] transition-all flex items-center justify-center space-x-2"
+              className="w-full bg-gold-500 text-obsidian-950 font-bold uppercase tracking-wider text-xs py-3.5 rounded-lg shadow shadow-gold-500/10 hover:shadow-gold-500/25 hover:scale-[1.01] transition-all flex items-center justify-center space-x-2"
             >
               {loading ? (
                 <>
@@ -196,8 +198,8 @@ export default function Login() {
           </form>
 
           {/* Dev tips info bar */}
-          <div className="mt-6 pt-4 border-t border-gray-900 text-center text-[10px] text-gray-500 leading-normal space-y-1">
-            <p>Don\'t have an account? <Link href="/register" className="text-gold-500 hover:underline font-bold">Register Account</Link></p>
+          <div className="mt-6 pt-4 border-t border-gray-900 text-center text-[12px] text-gray-500 leading-normal space-y-1">
+            <p>Don't have an account? <span onClick={() => router.push('/register')} className="text-gold-500 hover:underline font-bold cursor-pointer">Register Account</span></p>
             <div className="flex items-center justify-center space-x-1 text-gold-500/60 font-semibold pt-2">
               <ShieldCheck className="h-3 w-3" />
               <span>Offline dev test: password123</span>

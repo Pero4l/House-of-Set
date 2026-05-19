@@ -1,10 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Mail, ShieldCheck, Check, ArrowLeft, Loader2 } from 'lucide-react';
 
 export default function ForgotPassword() {
+  const router = useRouter();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -42,16 +43,19 @@ export default function ForgotPassword() {
     <div className="min-h-screen bg-obsidian-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 px-4 relative">
       
       {/* Backdrop luxury shapes */}
-      <div className="absolute top-0 left-0 w-80 h-80 rounded-full gold-gradient-bg opacity-5 blur-3xl z-0"></div>
-      <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full gold-gradient-bg opacity-5 blur-3xl z-0"></div>
+      <div className="absolute top-0 left-0 w-80 h-80 rounded-full bg-gold-500 opacity-5 blur-3xl z-0"></div>
+      <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-gold-500 opacity-5 blur-3xl z-0"></div>
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10 text-center space-y-4">
-        <Link href="/" className="inline-flex items-center space-x-2">
-          <span className="text-2xl font-serif font-extrabold tracking-wider gold-gradient-text">
+        <div 
+          onClick={() => router.push('/')} 
+          className="inline-flex items-center space-x-2 cursor-pointer"
+        >
+          <span className="text-2xl font-serif font-extrabold tracking-wider text-gold-700">
             HOUSE OF SET
           </span>
-          <span className="h-2 w-2 rounded-full gold-gradient-bg"></span>
-        </Link>
+          <span className="h-2 w-2 rounded-full bg-gold-500"></span>
+        </div>
         <h2 className="text-xl sm:text-2xl font-serif font-extrabold text-white tracking-tight">
           Recover Password Credentials
         </h2>
@@ -62,20 +66,20 @@ export default function ForgotPassword() {
           
           {success ? (
             <div className="text-center py-8 space-y-4 animate-fadeIn">
-              <div className="h-12 w-12 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-950 mx-auto">
+              <div className="h-12 w-12 rounded-full bg-gold-500 flex items-center justify-center text-obsidian-950 mx-auto">
                 <Check className="h-6 w-6 stroke-[3]" />
               </div>
               <h3 className="text-lg font-bold text-white uppercase tracking-wider">Reset Token Dispatched</h3>
               <p className="text-xs text-gray-400 leading-relaxed font-light">
                 For security reasons, recovery tokens are logged to the central server console during development. Please check the backend console log terminal or contact administration.
               </p>
-              <Link
-                href="/login"
-                className="flex items-center justify-center space-x-1.5 text-xs font-semibold text-gold-500 hover:text-gold-400 transition-colors py-2"
+              <div
+                onClick={() => router.push('/login')}
+                className="flex items-center justify-center space-x-1.5 text-xs font-semibold text-gold-500 hover:text-gold-400 transition-colors py-2 cursor-pointer"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Return to Sign In</span>
-              </Link>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -110,7 +114,7 @@ export default function ForgotPassword() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full gold-gradient-bg text-obsidian-950 font-bold uppercase tracking-wider text-xs py-3.5 rounded-lg shadow shadow-gold-500/10 hover:shadow-gold-500/25 hover:scale-[1.01] transition-all flex items-center justify-center space-x-2"
+                className="w-full bg-gold-500 text-obsidian-950 font-bold uppercase tracking-wider text-xs py-3.5 rounded-lg shadow shadow-gold-500/10 hover:shadow-gold-500/25 hover:scale-[1.01] transition-all flex items-center justify-center space-x-2"
               >
                 {loading ? (
                   <>
@@ -123,13 +127,13 @@ export default function ForgotPassword() {
               </button>
 
               <div className="text-center pt-2">
-                <Link
-                  href="/login"
-                  className="inline-flex items-center space-x-1.5 text-[10px] uppercase font-bold text-gray-500 hover:text-gold-500 transition-all"
+                <div
+                  onClick={() => router.push('/login')}
+                  className="inline-flex items-center space-x-1.5 text-[10px] uppercase font-bold text-gray-500 hover:text-gold-500 transition-all cursor-pointer"
                 >
                   <ArrowLeft className="h-3 w-3" />
                   <span>Back to Sign In</span>
-                </Link>
+                </div>
               </div>
 
             </form>

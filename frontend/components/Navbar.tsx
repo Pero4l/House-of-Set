@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X, User, LogOut, Compass, Shield, Bell } from 'lucide-react';
 
@@ -44,18 +43,21 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 w-full glass-panel border-x-0 border-t-0 shadow-lg">
+    <nav className="sticky top-0 z-50 w-full bg-white border-x-0 border-t-0 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           
           {/* Brand Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <Link href="/" className="flex items-center space-x-2">
+            <div 
+              onClick={() => router.push('/')} 
+              className="flex items-center space-x-2 cursor-pointer"
+            >
               <span className="text-2xl font-serif font-extrabold tracking-wider text-gold-700">
                 HOUSE OF SET
               </span>
-              <span className="h-2 w-2 rounded-full gold-gradient-bg shadow-sm shadow-gold-500"></span>
-            </Link>
+              <span className="h-2 w-2 rounded-full bg-gold-500 shadow-sm shadow-gold-500"></span>
+            </div>
           </div>
 
           {/* Desktop Navigation */}
@@ -63,18 +65,18 @@ export default function Navbar() {
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
-                <Link
+                <div
                   key={link.name}
-                  href={link.href}
-                  className={`text-sm font-medium tracking-wide transition-all duration-300 hover:text-gold-500 relative py-1 ${
+                  onClick={() => router.push(link.href)}
+                  className={`text-sm font-medium tracking-wide transition-all duration-300 hover:text-gold-500 relative py-1 cursor-pointer ${
                     isActive ? 'text-gold-500' : 'text-gray-300'
                   }`}
                 >
                   {link.name}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 w-full h-[1.5px] gold-gradient-bg rounded-full"></span>
+                    <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-gold-500 rounded-full"></span>
                   )}
-                </Link>
+                </div>
               );
             })}
           </div>
@@ -85,26 +87,26 @@ export default function Navbar() {
               <div className="flex items-center space-x-4">
                 {/* Admin Access Panel Guard */}
                 {session.user.role === 'Admin' ? (
-                  <Link
-                    href="/admin/overview"
-                    className="flex items-center space-x-1.5 px-4 py-2 rounded border border-gold-500/30 text-xs font-semibold uppercase tracking-wider text-gold-500 hover:bg-gold-500/10 transition-all duration-300"
+                  <div
+                    onClick={() => router.push('/admin/overview')}
+                    className="flex items-center space-x-1.5 px-4 py-2 rounded border border-gold-500/30 text-xs font-semibold uppercase tracking-wider text-gold-500 hover:bg-gold-500/10 transition-all duration-300 cursor-pointer"
                   >
                     <Shield className="h-3.5 w-3.5" />
                     <span>Admin Panel</span>
-                  </Link>
+                  </div>
                 ) : (
-                  <Link
-                    href="/dashboard/profile"
-                    className="flex items-center space-x-1.5 px-4 py-2 rounded border border-gray-700 hover:border-gold-500/30 text-xs font-semibold uppercase tracking-wider text-gray-300 hover:text-gold-500 transition-all duration-300"
+                  <div
+                    onClick={() => router.push('/dashboard/properties')}
+                    className="flex items-center space-x-1.5 px-4 py-2 rounded border border-gray-700 hover:border-gold-500/30 text-xs font-semibold uppercase tracking-wider text-gray-300 hover:text-gold-500 transition-all duration-300 cursor-pointer"
                   >
                     <Compass className="h-3.5 w-3.5" />
                     <span>My Dashboard</span>
-                  </Link>
+                  </div>
                 )}
                 
                 {/* Profile Circle */}
                 <div className="flex items-center space-x-2 pl-2 border-l border-gray-800">
-                  <div className="h-8 w-8 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-950 font-bold uppercase text-xs">
+                  <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-obsidian-950 font-bold uppercase text-xs">
                     {session.user.name.substring(0, 2)}
                   </div>
                   <button
@@ -118,18 +120,18 @@ export default function Navbar() {
               </div>
             ) : (
               <div className="flex items-center space-x-4">
-                <Link
-                  href="/login"
-                  className="text-sm font-semibold tracking-wide text-gray-300 hover:text-gold-500 transition-all duration-300"
+                <div
+                  onClick={() => router.push('/login')}
+                  className="text-sm font-semibold tracking-wide text-gray-300 hover:text-gold-500 transition-all duration-300 cursor-pointer"
                 >
                   Log In
-                </Link>
-                <Link
-                  href="/register"
-                  className="gold-gradient-bg text-obsidian-950 text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded shadow shadow-gold-500/20 hover:scale-[1.03] transition-all duration-300 hover:shadow-gold-500/40"
+                </div>
+                <div
+                  onClick={() => router.push('/register')}
+                  className="bg-gold-500 text-obsidian-950 text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded shadow shadow-gold-500/20 hover:scale-[1.03] transition-all duration-300 hover:shadow-gold-500/40 cursor-pointer"
                 >
                   Join Us
-                </Link>
+                </div>
               </div>
             )}
           </div>
@@ -154,18 +156,20 @@ export default function Navbar() {
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
-                <Link
+                <div
                   key={link.name}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className={`block px-3 py-3 rounded text-base font-medium tracking-wide transition-all ${
+                  onClick={() => {
+                    setIsOpen(false);
+                    router.push(link.href);
+                  }}
+                  className={`block px-3 py-3 rounded text-base font-medium tracking-wide transition-all cursor-pointer ${
                     isActive
                       ? 'text-gold-500 bg-gold-500/5 border-l-2 border-gold-500'
                       : 'text-gray-300 hover:text-gold-500 hover:bg-obsidian-800'
                   }`}
                 >
                   {link.name}
-                </Link>
+                </div>
               );
             })}
           </div>
@@ -174,7 +178,7 @@ export default function Navbar() {
             {session.token && session.user ? (
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
-                  <div className="h-10 w-10 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-950 font-bold uppercase">
+                  <div className="h-10 w-10 rounded-full bg-gold-500 flex items-center justify-center text-obsidian-950 font-bold uppercase">
                     {session.user.name.substring(0, 2)}
                   </div>
                   <div>
@@ -185,23 +189,27 @@ export default function Navbar() {
                 
                 <div className="grid grid-cols-2 gap-2 pt-2">
                   {session.user.role === 'Admin' ? (
-                    <Link
-                      href="/admin/overview"
-                      onClick={() => setIsOpen(false)}
-                      className="flex items-center justify-center space-x-1.5 py-2.5 rounded border border-gold-500/30 text-xs font-semibold text-gold-500"
+                    <div
+                      onClick={() => {
+                        setIsOpen(false);
+                        router.push('/admin/overview');
+                      }}
+                      className="flex items-center justify-center space-x-1.5 py-2.5 rounded border border-gold-500/30 text-xs font-semibold text-gold-500 cursor-pointer"
                     >
                       <Shield className="h-3.5 w-3.5" />
                       <span>Admin Panel</span>
-                    </Link>
+                    </div>
                   ) : (
-                    <Link
-                      href="/dashboard/profile"
-                      onClick={() => setIsOpen(false)}
-                      className="flex items-center justify-center space-x-1.5 py-2.5 rounded border border-gray-800 text-xs font-semibold text-gray-300"
+                    <div
+                      onClick={() => {
+                        setIsOpen(false);
+                        router.push('/dashboard/properties');
+                      }}
+                      className="flex items-center justify-center space-x-1.5 py-2.5 rounded border border-gray-800 text-xs font-semibold text-gray-300 cursor-pointer"
                     >
                       <Compass className="h-3.5 w-3.5" />
                       <span>Dashboard</span>
-                    </Link>
+                    </div>
                   )}
                   
                   <button
@@ -215,20 +223,24 @@ export default function Navbar() {
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-3 pt-2">
-                <Link
-                  href="/login"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center py-2.5 rounded border border-gray-700 text-sm font-semibold text-gray-300"
+                <div
+                  onClick={() => {
+                    setIsOpen(false);
+                    router.push('/login');
+                  }}
+                  className="flex items-center justify-center py-2.5 rounded border border-gray-700 text-sm font-semibold text-gray-300 cursor-pointer"
                 >
                   Log In
-                </Link>
-                <Link
-                  href="/register"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center py-2.5 rounded gold-gradient-bg text-obsidian-950 text-sm font-semibold shadow"
+                </div>
+                <div
+                  onClick={() => {
+                    setIsOpen(false);
+                    router.push('/register');
+                  }}
+                  className="flex items-center justify-center py-2.5 rounded bg-gold-500 text-obsidian-950 text-sm font-semibold shadow cursor-pointer"
                 >
                   Register
-                </Link>
+                </div>
               </div>
             )}
           </div>

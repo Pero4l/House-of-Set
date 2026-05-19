@@ -107,7 +107,7 @@ export default function Contact() {
             
             {success ? (
               <div className="text-center py-12 space-y-4 animate-fadeIn">
-                <div className="h-12 w-12 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-950 mx-auto">
+                <div className="h-12 w-12 rounded-full bg-gold-500 flex items-center justify-center text-obsidian-950 mx-auto">
                   <Check className="h-6 w-6 stroke-[3]" />
                 </div>
                 <h3 className="text-xl font-bold text-white uppercase tracking-wider">Message Received</h3>
@@ -116,7 +116,7 @@ export default function Contact() {
                 </p>
                 <button
                   onClick={() => setSuccess(false)}
-                  className="gold-gradient-bg text-obsidian-950 font-bold uppercase tracking-wider text-xs px-6 py-2.5 rounded shadow shadow-gold-500/10 hover:shadow-gold-500/25"
+                  className="bg-gold-500 text-obsidian-950 font-bold uppercase tracking-wider text-xs px-6 py-2.5 rounded shadow shadow-gold-500/10 hover:shadow-gold-500/25"
                 >
                   Send Another Inquiry
                 </button>
@@ -188,7 +188,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full gold-gradient-bg text-obsidian-950 font-bold uppercase tracking-wider text-xs py-3.5 rounded-lg shadow shadow-gold-500/15 hover:shadow-gold-500/35 hover:scale-[1.01] transition-all flex items-center justify-center space-x-2"
+                  className="w-full bg-gold-500 text-obsidian-950 font-bold uppercase tracking-wider text-xs py-3.5 rounded-lg shadow shadow-gold-500/15 hover:shadow-gold-500/35 hover:scale-[1.01] transition-all flex items-center justify-center space-x-2"
                 >
                   <Send className="h-4 w-4" />
                   <span>{loading ? 'Submitting Inquiry...' : 'Submit Inquiry'}</span>

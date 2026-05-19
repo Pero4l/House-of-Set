@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -55,6 +55,7 @@ const FALLBACK_PROPERTIES = [
 ];
 
 export default function Home() {
+  const router = useRouter();
   const [properties, setProperties] = useState<any[]>([]);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
@@ -244,13 +245,13 @@ export default function Home() {
               Curated audit portfolios in Plateau State. Exquisitely designed structures, certified farmlands, and secure plots ready for transaction.
             </p>
           </div>
-          <Link
-            href="/properties"
-            className="flex items-center space-x-1 text-sm font-semibold text-gold-500 hover:text-gold-400 mt-4 sm:mt-0 group"
+          <div
+            onClick={() => router.push('/properties')}
+            className="flex items-center space-x-1 text-sm font-semibold text-gold-500 hover:text-gold-400 mt-4 sm:mt-0 group cursor-pointer"
           >
             <span>Browse Portfolios</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
+          </div>
         </div>
 
         {/* Listings Display Grid */}
@@ -286,7 +287,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
             <div className="glass-panel p-8 rounded-xl space-y-4">
-              <div className="h-10 w-10 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-950 font-bold">1</div>
+              <div className="h-10 w-10 rounded-full bg-gold-500 flex items-center justify-center text-obsidian-950 font-bold">1</div>
               <h3 className="text-base font-bold text-foreground uppercase tracking-wider">Audited Listings</h3>
               <p className="text-xs text-gray-500 leading-relaxed">
                 Every property page, block of land, or agricultural tract is audited internally and documents verified before publication. Zero scam risk.
@@ -294,7 +295,7 @@ export default function Home() {
             </div>
 
             <div className="glass-panel p-8 rounded-xl space-y-4">
-              <div className="h-10 w-10 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-950 font-bold">2</div>
+              <div className="h-10 w-10 rounded-full bg-gold-500 flex items-center justify-center text-obsidian-950 font-bold">2</div>
               <h3 className="text-base font-bold text-foreground uppercase tracking-wider">Audited Financials</h3>
               <p className="text-xs text-gray-500 leading-relaxed">
                 Rent, buying agreements, and shortlet reservations occur over encrypted platform rails. Funds are held secure and disbursed safely.
@@ -302,7 +303,7 @@ export default function Home() {
             </div>
 
             <div className="glass-panel p-8 rounded-xl space-y-4">
-              <div className="h-10 w-10 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-950 font-bold">3</div>
+              <div className="h-10 w-10 rounded-full bg-gold-500 flex items-center justify-center text-obsidian-950 font-bold">3</div>
               <h3 className="text-base font-bold text-foreground uppercase tracking-wider">24/7 Messaging Shield</h3>
               <p className="text-xs text-gray-500 leading-relaxed">
                 Chat securely with administrative desk managers. Issues, maintenance requests, and transactional updates are resolved inside our secure system.
@@ -315,7 +316,7 @@ export default function Home() {
       {/* Dynamic CTA */}
       <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
         <div className="glass-panel border-gold-500/20 rounded-2xl p-12 text-center space-y-8 relative overflow-hidden shadow-2xl">
-          <div className="absolute top-0 right-0 h-48 w-48 rounded-full gold-gradient-bg opacity-5 blur-3xl"></div>
+          <div className="absolute top-0 right-0 h-48 w-48 rounded-full bg-gold-500 opacity-5 blur-3xl"></div>
 
           <div className="space-y-4 relative z-10">
             <h2 className="text-3xl font-serif font-extrabold tracking-tight text-foreground">
@@ -327,18 +328,18 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
-            <Link
-              href="/register"
-              className="w-full sm:w-auto gold-gradient-bg text-obsidian-950 font-bold uppercase tracking-wider text-xs px-8 py-3.5 rounded shadow shadow-gold-500/25 hover:shadow-gold-500/40 hover:scale-[1.03] transition-all"
+            <div
+              onClick={() => router.push('/register')}
+              className="w-full sm:w-auto bg-gold-500 text-obsidian-950 font-bold uppercase tracking-wider text-xs px-8 py-3.5 rounded shadow shadow-gold-500/25 hover:shadow-gold-500/40 hover:scale-[1.03] transition-all cursor-pointer"
             >
               Register Account
-            </Link>
-            <Link
-              href="/properties"
-              className="w-full sm:w-auto border border-obsidian-700 bg-white text-gray-500 hover:text-gold-500 hover:border-gold-500 transition-all font-bold uppercase tracking-wider text-xs px-8 py-3.5 rounded"
+            </div>
+            <div
+              onClick={() => router.push('/properties')}
+              className="w-full sm:w-auto border border-obsidian-700 bg-white text-gray-500 hover:text-gold-500 hover:border-gold-500 transition-all font-bold uppercase tracking-wider text-xs px-8 py-3.5 rounded cursor-pointer"
             >
               Explore Listings
-            </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { User, Heart, Calendar, MessageSquare, Compass, LogOut, Menu, X, ShieldAlert, Home } from 'lucide-react';
 
@@ -66,10 +65,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       
       {/* Mobile Header Banner */}
       <header className="md:hidden glass-panel border-x-0 border-t-0 h-16 px-4 flex items-center justify-between z-40">
-        <Link href="/" className="flex items-center space-x-1.5">
-          <span className="font-serif font-extrabold tracking-wider text-white text-sm">HOUSE OF SET</span>
-          <span className="h-1.5 w-1.5 rounded-full gold-gradient-bg"></span>
-        </Link>
+        <div 
+          onClick={() => router.push('/')} 
+          className="flex items-center space-x-1.5 cursor-pointer"
+        >
+          <span className="font-serif font-extrabold tracking-wider text-gold-700 text-sm">HOUSE OF SET</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+        </div>
         <button 
           onClick={() => setSidebarOpen(!sidebarOpen)}
           className="text-gray-400 hover:text-gold-500 p-2"
@@ -87,22 +89,25 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className="space-y-8">
           {/* Logo brand */}
           <div className="flex items-center space-x-2 pl-2">
-            <Link href="/" className="flex items-center space-x-2">
-              <span className="text-lg font-serif font-extrabold tracking-widest gold-gradient-text">
+            <div 
+              onClick={() => router.push('/')} 
+              className="flex items-center space-x-2 cursor-pointer"
+            >
+              <span className="text-lg font-serif font-extrabold tracking-widest text-gold-700">
                 HOUSE OF SET
               </span>
-              <span className="h-1.5 w-1.5 rounded-full gold-gradient-bg"></span>
-            </Link>
+              <span className="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+            </div>
           </div>
 
           {/* User badge */}
-          <div className="p-3 bg-obsidian-900 border border-gray-900 rounded-xl flex items-center space-x-3">
-            <div className="h-9 w-9 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-950 font-bold uppercase text-xs">
+          <div className="p-3 bg-obsidian-900 border border-gold-500/20 rounded-xl flex items-center space-x-3">
+            <div className="h-9 w-9 rounded-full bg-gold-500 flex items-center justify-center text-obsidian-950 font-bold uppercase text-xs">
               {user.name.substring(0, 2)}
             </div>
             <div className="overflow-hidden">
-              <div className="text-xs font-bold text-white truncate">{user.name}</div>
-              <div className="text-[10px] text-gray-500 uppercase font-semibold">Client Member</div>
+              <div className="text-xs font-bold text truncate">{user.name}</div>
+              <div className="text-[10px] text-gold-500 uppercase font-semibold">Client Member</div>
             </div>
           </div>
 
@@ -112,19 +117,21 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               const Icon = item.icon;
               const isActive = pathname === item.href;
               return (
-                <Link
+                <div
                   key={item.name}
-                  href={item.href}
-                  onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center space-x-3 px-4 py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 border ${
+                  onClick={() => {
+                    setSidebarOpen(false);
+                    router.push(item.href);
+                  }}
+                  className={`flex items-center space-x-3 px-4 py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 border cursor-pointer ${
                     isActive 
-                      ? 'gold-gradient-bg text-obsidian-950 border-gold-500 shadow-md shadow-gold-500/5' 
+                      ? 'bg-gold-500 text-obsidian-950 border-gold-500 shadow-md shadow-gold-500/5' 
                       : 'bg-transparent text-gray-400 border-transparent hover:text-gold-500 hover:bg-obsidian-900/50'
                   }`}
                 >
                   <Icon className="h-4.5 w-4.5 flex-shrink-0" />
                   <span>{item.name}</span>
-                </Link>
+                </div>
               );
             })}
           </nav>
@@ -132,13 +139,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         {/* Action items bottom */}
         <div className="space-y-3 pt-6 border-t border-gray-900">
-          <Link
-            href="/"
-            className="flex items-center space-x-3 px-4 py-3 rounded-lg text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white transition-colors"
+          <div
+            onClick={() => router.push('/')}
+            className="flex items-center space-x-3 px-4 py-3 rounded-lg text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white transition-colors cursor-pointer"
           >
             <Compass className="h-4.5 w-4.5" />
             <span>Return to Site</span>
-          </Link>
+          </div>
           
           <button
             onClick={handleLogout}

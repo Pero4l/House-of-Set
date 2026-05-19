@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, use } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -172,7 +171,7 @@ export default function PropertyDetails({ params }: { params: Promise<{ id: stri
       <div className="flex flex-col min-h-screen text-center py-20 space-y-4">
         <Navbar />
         <h2 className="text-xl font-bold">Property Not Found</h2>
-        <Link href="/properties" className="text-gold-500">Return to Catalog</Link>
+        <span onClick={() => router.push('/properties')} className="text-gold-500 cursor-pointer">Return to Catalog</span>
         <Footer />
       </div>
     );
@@ -196,13 +195,13 @@ export default function PropertyDetails({ params }: { params: Promise<{ id: stri
       <main className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         
         {/* Back navigation */}
-        <Link 
-          href="/properties" 
-          className="flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider text-gray-500 hover:text-gold-500 transition-colors w-fit"
+        <div 
+          onClick={() => router.push('/properties')} 
+          className="flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider text-gray-500 hover:text-gold-500 transition-colors w-fit cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Catalog</span>
-        </Link>
+        </div>
 
         {/* Cinematic Photo Showroom */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-4 h-[350px] sm:h-[450px] overflow-hidden rounded-xl">
@@ -328,19 +327,19 @@ export default function PropertyDetails({ params }: { params: Promise<{ id: stri
               {requestSuccess ? (
                 /* Success screen */
                 <div className="text-center py-8 space-y-4 animate-fadeIn">
-                  <div className="h-12 w-12 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-950 mx-auto">
+                  <div className="h-12 w-12 rounded-full bg-gold-500 flex items-center justify-center text-obsidian-950 mx-auto">
                     <Check className="h-6 w-6 stroke-[3]" />
                   </div>
                   <h3 className="text-lg font-bold text-white uppercase tracking-wider">Inquiry Submitted</h3>
                   <p className="text-xs text-gray-500 leading-relaxed">
                     House of Set Brokerage Mediation desk has received your request. Check status or chat directly inside your profile messages dashboard.
                   </p>
-                  <Link
-                    href="/dashboard/rentals"
-                    className="block w-full gold-gradient-bg text-obsidian-950 text-xs font-bold uppercase tracking-wider py-3 rounded shadow hover:scale-[1.01] transition-transform"
+                  <div
+                    onClick={() => router.push('/dashboard/rentals')}
+                    className="block w-full bg-gold-500 text-obsidian-950 text-xs font-bold uppercase tracking-wider py-3 rounded shadow hover:scale-[1.01] transition-transform text-center cursor-pointer"
                   >
                     My Transactions
-                  </Link>
+                  </div>
                 </div>
               ) : (
                 /* Booking checkout request form */
@@ -358,12 +357,12 @@ export default function PropertyDetails({ params }: { params: Promise<{ id: stri
                       <p className="text-xs text-gray-400">
                         Authenticated registration is required to submit transaction requests and initiate chat mediation.
                       </p>
-                      <Link
-                        href="/login"
-                        className="block w-full gold-gradient-bg text-obsidian-950 text-xs font-bold uppercase tracking-wider py-3 rounded hover:scale-[1.01] transition-transform"
+                      <div
+                        onClick={() => router.push('/login')}
+                        className="block w-full bg-gold-500 text-obsidian-950 text-xs font-bold uppercase tracking-wider py-3 rounded hover:scale-[1.01] transition-transform text-center cursor-pointer"
                       >
                         Sign In to Request
-                      </Link>
+                      </div>
                     </div>
                   ) : (
                     /* Authenticated Form */
@@ -389,7 +388,7 @@ export default function PropertyDetails({ params }: { params: Promise<{ id: stri
                               required
                               value={endDate}
                               onChange={(e) => setEndDate(e.target.value)}
-                              className="w-full bg-obsidian-950 border border-gray-800 rounded px-3 py-2 text-xs focus:outline-none focus:border-gold-500 text-gray-300"
+                              className="w-full bg-obsidian-950 border border-gray-850 rounded px-3 py-2 text-xs focus:outline-none focus:border-gold-500 text-gray-300"
                             />
                           </div>
                         </div>
@@ -411,7 +410,7 @@ export default function PropertyDetails({ params }: { params: Promise<{ id: stri
                       <button
                         type="submit"
                         disabled={requestLoading}
-                        className="w-full gold-gradient-bg text-obsidian-950 text-xs font-bold uppercase tracking-wider py-3.5 rounded shadow shadow-gold-500/10 hover:shadow-gold-500/25 hover:scale-[1.01] transition-all flex items-center justify-center space-x-2"
+                        className="w-full bg-gold-500 text-obsidian-950 text-xs font-bold uppercase tracking-wider py-3.5 rounded shadow shadow-gold-500/10 hover:shadow-gold-500/25 hover:scale-[1.01] transition-all flex items-center justify-center space-x-2"
                       >
                         {property.category === 'Shortlet' || property.category === 'Vacation' ? (
                           <>
@@ -430,13 +429,13 @@ export default function PropertyDetails({ params }: { params: Promise<{ id: stri
 
                   {/* Direct chat link */}
                   {token && (
-                    <Link
-                      href="/dashboard/messages"
-                      className="block w-full text-center border border-gray-850 hover:border-gold-500/20 text-gray-400 hover:text-gold-500 text-xs font-bold uppercase py-3 rounded transition-all flex items-center justify-center space-x-2"
+                    <div
+                      onClick={() => router.push('/dashboard/messages')}
+                      className="block w-full text-center border border-gray-850 hover:border-gold-500/20 text-gray-400 hover:text-gold-500 text-xs font-bold uppercase py-3 rounded transition-all flex items-center justify-center space-x-2 cursor-pointer"
                     >
                       <MessageSquare className="h-4 w-4" />
                       <span>Chat Administrative Desk</span>
-                    </Link>
+                    </div>
                   )}
 
                 </div>

@@ -324,20 +324,20 @@ export default function AdminProperties() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 animate-fadeIn">
       
       {/* Title brief */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-2xl font-serif font-extrabold text-white uppercase tracking-wider">Property Listings</h1>
-          <p className="text-xs text-gray-500 font-light">
+          <h1 className="text-2xl font-serif font-extrabold text-gold-700 uppercase tracking-wider">Property Listings</h1>
+          <p className="text-sm text-gray-500 font-light">
             Manage your portfolios catalog (apartments, shortlets, farmlands). Edit pricing or toggle verification flags.
           </p>
         </div>
         
         <button
           onClick={() => setShowModal(true)}
-          className="w-fit gold-gradient-bg text-obsidian-950 text-xs font-bold uppercase tracking-wider px-5 py-3 rounded shadow shadow-gold-500/10 hover:shadow-gold-500/25 hover:scale-[1.01] transition-all flex items-center space-x-1.5"
+          className="w-fit bg-gold-500 text-obsidian-950 text-xs font-bold uppercase tracking-wider px-5 py-3 rounded shadow shadow-gold-500/10 hover:shadow-gold-500/25 hover:scale-[1.01] transition-all flex items-center space-x-1.5 cursor-pointer"
         >
           <Plus className="h-4 w-4 stroke-[3]" />
           <span>New Listing</span>
@@ -345,10 +345,10 @@ export default function AdminProperties() {
       </div>
 
       {/* Filter Options Bar */}
-      <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-obsidian-900/30 p-4 rounded-xl border border-gray-900">
+      <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-obsidian-900/30 p-4 rounded-xl border border-gold-500/10 shadow-md">
         
-        <div className="flex items-center space-x-2 text-xs text-gray-400 font-semibold uppercase tracking-wider">
-          <Filter className="h-4 w-4 text-gold-500" />
+        <div className="flex items-center space-x-2 text-xs text-gold-500 font-bold uppercase tracking-wider">
+          <Filter className="h-4 w-4" />
           <span>Listing Filters</span>
         </div>
 
@@ -359,7 +359,7 @@ export default function AdminProperties() {
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="bg-obsidian-950 border border-gray-800 text-gray-400 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-gold-500"
+              className="bg-obsidian-950 border border-gold-500/20 text-gray-300 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-gold-500"
             >
               <option value="All">All Categories</option>
               <option value="House">House</option>
@@ -376,7 +376,7 @@ export default function AdminProperties() {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="bg-obsidian-950 border border-gray-800 text-gray-400 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-gold-500"
+              className="bg-obsidian-950 border border-gold-500/20 text-gray-300 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-gold-500"
             >
               <option value="All">All Statuses</option>
               <option value="Available">Available</option>
@@ -389,14 +389,14 @@ export default function AdminProperties() {
       </div>
 
       {/* Main listings table block */}
-      <div className="glass-panel rounded-xl overflow-hidden shadow-2xl">
+      <div className="glass-panel rounded-xl overflow-hidden shadow-2xl border border-gold-500/5 hover:border-gold-500/10 transition-all">
         {loading ? (
           <div className="p-8 text-center">
             <div className="h-6 w-6 rounded-full border-2 border-gold-500 border-t-transparent animate-spin mx-auto"></div>
           </div>
         ) : filteredProperties.length === 0 ? (
           <div className="p-12 text-center text-xs text-gray-500 space-y-2">
-            <AlertCircle className="h-8 w-8 text-gold-500/50 mx-auto" />
+            <AlertCircle className="h-8 w-8 text-gold-500/50 mx-auto animate-pulse" />
             <p className="font-bold text-gray-400 uppercase tracking-wider">No matching audited portfolios</p>
             <p>Modify category or availability filters to view other listings.</p>
           </div>
@@ -404,7 +404,7 @@ export default function AdminProperties() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-obsidian-900 border-b border-gray-900 text-gold-500 uppercase font-bold tracking-wider">
+                <tr className="bg-obsidian-900 border-b border-gray-900/60 text-gold-500 uppercase font-bold tracking-wider">
                   <th className="p-4">Property</th>
                   <th className="p-4">Location</th>
                   <th className="p-4">Category</th>
@@ -414,7 +414,7 @@ export default function AdminProperties() {
                   <th className="p-4 text-center">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-900">
+              <tbody className="divide-y divide-gray-950">
                 {filteredProperties.map((p) => {
                   const formattedPrice = new Intl.NumberFormat('en-NG', {
                     style: 'currency',
@@ -437,19 +437,19 @@ export default function AdminProperties() {
                       </td>
 
                       {/* Location */}
-                      <td className="p-4 text-gray-400">{p.location}</td>
+                      <td className="p-4 text-gray-300 font-semibold">{p.location}</td>
 
                       {/* Category */}
                       <td className="p-4 text-gray-400">
-                        <span className="bg-obsidian-900 text-gold-500/80 px-2 py-0.5 rounded font-semibold uppercase text-[9px] border border-gray-850">
+                        <span className="bg-obsidian-900 text-gold-500/80 px-2 py-0.5 rounded font-bold uppercase text-[9px] border border-gold-500/10">
                           {p.category}
                         </span>
                       </td>
 
                       {/* Pricing */}
-                      <td className="p-4 font-bold text-white">
+                      <td className="p-4 font-extrabold text-gold-500 text-sm">
                         {formattedPrice}
-                        {p.period !== 'Outright' && <span className="text-[10px] text-gray-500"> / {p.period.toLowerCase()}</span>}
+                        {p.period !== 'Outright' && <span className="text-[10px] text-gray-500 font-light"> / {p.period.toLowerCase()}</span>}
                       </td>
 
                       {/* Status */}
@@ -461,7 +461,7 @@ export default function AdminProperties() {
                           onClick={() => handleVerifyToggle(p.id)}
                           className={`inline-flex items-center space-x-1 px-2.5 py-1 rounded-full border text-[9px] font-bold uppercase transition-all ${
                             p.verified 
-                              ? 'border-gold-500/25 text-gold-500 bg-gold-500/5' 
+                              ? 'border-gold-500 text-gold-500 bg-gold-500/5' 
                               : 'border-gray-800 text-gray-500 bg-transparent'
                           }`}
                         >
@@ -475,7 +475,7 @@ export default function AdminProperties() {
                         <div className="flex justify-center items-center space-x-2">
                           <button
                             onClick={() => openEditModal(p)}
-                            className="text-gray-400 hover:text-gold-500 p-1.5 rounded bg-obsidian-950 border border-gray-850 hover:border-gold-500/20"
+                            className="text-gray-450 hover:text-gold-500 p-1.5 rounded bg-obsidian-950 border border-gold-500/20 hover:border-gold-500 transition-colors"
                             title="Edit"
                           >
                             <Edit className="h-3.5 w-3.5" />
@@ -483,7 +483,7 @@ export default function AdminProperties() {
                           
                           <button
                             onClick={() => handleDelete(p.id)}
-                            className="text-gray-400 hover:text-red-500 p-1.5 rounded bg-obsidian-950 border border-gray-850 hover:border-red-900/20"
+                            className="text-gray-450 hover:text-red-500 p-1.5 rounded bg-obsidian-950 border border-red-900/30 hover:border-red-500 transition-colors"
                             title="Delete"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -503,10 +503,10 @@ export default function AdminProperties() {
       {/* CRUD Modal Form drawer */}
       {showModal && (
         <div className="fixed inset-0 bg-obsidian-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="glass-panel border-gold-500/20 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="glass-panel border border-gold-500/20 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             
             {/* Modal header */}
-            <div className="p-4 bg-obsidian-900 border-b border-gray-900 flex items-center justify-between">
+            <div className="p-4 bg-obsidian-900 border-b border-gray-900/60 flex items-center justify-between">
               <h3 className="text-sm font-bold uppercase tracking-wider text-gold-500">
                 {editId ? 'Modify Portfolio Listing' : 'Post New Audit Listing'}
               </h3>
@@ -516,7 +516,7 @@ export default function AdminProperties() {
             </div>
 
             {/* Scrollable form body */}
-            <form onSubmit={handleCreateOrUpdate} className="flex-1 overflow-y-auto p-6 space-y-4 text-xs">
+            <form onSubmit={handleCreateOrUpdate} className="flex-1 overflow-y-auto p-6 space-y-4 text-xs scrollbar-thin">
               
               {/* Title */}
               <div className="space-y-1">
@@ -527,7 +527,7 @@ export default function AdminProperties() {
                   placeholder="e.g. Luxurious 5-Bedroom Mansion with Pool"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full bg-obsidian-950 border border-gray-800 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-300"
+                  className="w-full bg-obsidian-950 border border-gold-500/20 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
                 />
               </div>
 
@@ -541,7 +541,7 @@ export default function AdminProperties() {
                     placeholder="e.g. 185000000"
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
-                    className="w-full bg-obsidian-950 border border-gray-800 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-300"
+                    className="w-full bg-obsidian-950 border border-gold-500/20 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
                   />
                 </div>
 
@@ -550,7 +550,7 @@ export default function AdminProperties() {
                   <select
                     value={period}
                     onChange={(e) => setPeriod(e.target.value)}
-                    className="w-full bg-obsidian-950 border border-gray-800 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-400"
+                    className="w-full bg-obsidian-950 border border-gold-500/20 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-400"
                   >
                     <option value="Outright">Outright Purchase</option>
                     <option value="Yearly">Yearly Lease</option>
@@ -567,7 +567,7 @@ export default function AdminProperties() {
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full bg-obsidian-950 border border-gray-800 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-400"
+                    className="w-full bg-obsidian-950 border border-gold-500/20 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-400"
                   >
                     <option value="House">House</option>
                     <option value="Shortlet">Shortlet</option>
@@ -585,7 +585,7 @@ export default function AdminProperties() {
                     placeholder="Rayfield, Jos"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    className="w-full bg-obsidian-950 border border-gray-800 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-300"
+                    className="w-full bg-obsidian-950 border border-gold-500/20 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
                   />
                 </div>
               </div>
@@ -597,7 +597,7 @@ export default function AdminProperties() {
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
-                    className="w-full bg-obsidian-950 border border-gray-800 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-400"
+                    className="w-full bg-obsidian-950 border border-gold-500/20 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-400"
                   >
                     <option value="Available">Available</option>
                     <option value="Rented">Rented</option>
@@ -613,7 +613,7 @@ export default function AdminProperties() {
                     placeholder="e.g. Plot 42, Rayfield Pipeline Road, Jos"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    className="w-full bg-obsidian-950 border border-gray-800 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-300"
+                    className="w-full bg-obsidian-950 border border-gold-500/20 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
                   />
                 </div>
               </div>
@@ -623,7 +623,7 @@ export default function AdminProperties() {
                 <label className="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Property Images Showcase</label>
                 
                 {/* Upload Action Card */}
-                <div className="relative border border-dashed border-gray-800 hover:border-gold-500/40 rounded-lg p-5 bg-obsidian-950/50 text-center transition-all flex flex-col items-center justify-center space-y-2 group cursor-pointer">
+                <div className="relative border border-dashed border-gold-500/25 hover:border-gold-500/60 rounded-lg p-5 bg-obsidian-950/50 text-center transition-all flex flex-col items-center justify-center space-y-2 group cursor-pointer">
                   <input
                     type="file"
                     accept="image/*"
@@ -635,12 +635,12 @@ export default function AdminProperties() {
                   {uploading ? (
                     <>
                       <Loader2 className="h-6 w-6 animate-spin text-gold-500" />
-                      <span className="text-[10px] text-gold-500 font-semibold uppercase tracking-wider">Uploading asset securely...</span>
+                      <span className="text-[10px] text-gold-500 font-bold uppercase tracking-wider animate-pulse">Uploading asset securely...</span>
                     </>
                   ) : (
                     <>
-                      <Upload className="h-6 w-6 text-gray-650 group-hover:text-gold-500 transition-colors" />
-                      <span className="text-[10px] text-gray-400 font-semibold uppercase tracking-wider group-hover:text-white transition-colors">Select device image</span>
+                      <Upload className="h-6 w-6 text-gold-500/65 group-hover:text-gold-500 transition-colors" />
+                      <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider group-hover:text-white transition-colors">Select device image</span>
                       <span className="text-[9px] text-gray-600 font-light">JPG, JPEG, PNG, or WEBP (Max 10MB)</span>
                     </>
                   )}
@@ -650,7 +650,7 @@ export default function AdminProperties() {
                 {imagesList.length > 0 && (
                   <div className="grid grid-cols-4 gap-2 pt-1.5">
                     {imagesList.map((url, idx) => (
-                      <div key={idx} className="relative h-14 rounded overflow-hidden border border-gray-850 bg-obsidian-950 group">
+                      <div key={idx} className="relative h-14 rounded overflow-hidden border border-gold-500/10 bg-obsidian-950 group">
                         <img
                           src={url}
                           alt={`asset-${idx}`}
@@ -680,7 +680,7 @@ export default function AdminProperties() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   rows={4}
-                  className="w-full bg-obsidian-950 border border-gray-800 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-300 resize-none"
+                  className="w-full bg-obsidian-950 border border-gold-500/20 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-300 resize-none transition-colors"
                 ></textarea>
               </div>
 
@@ -692,7 +692,7 @@ export default function AdminProperties() {
                   placeholder="e.g. Swimming Pool, Solar Power, CCTV Guard, Water Borehole"
                   value={featuresInput}
                   onChange={(e) => setFeaturesInput(e.target.value)}
-                  className="w-full bg-obsidian-950 border border-gray-800 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-300"
+                  className="w-full bg-obsidian-950 border border-gold-500/20 rounded px-3 py-2.5 focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
                 />
               </div>
 
@@ -703,9 +703,9 @@ export default function AdminProperties() {
                   id="modal-verified"
                   checked={verified}
                   onChange={(e) => setVerified(e.target.checked)}
-                  className="rounded bg-obsidian-950 border-gray-800 text-gold-500 focus:ring-0 focus:ring-offset-0"
+                  className="rounded bg-obsidian-950 border-gold-500/20 text-gold-500 focus:ring-0 focus:ring-offset-0 cursor-pointer"
                 />
-                <label htmlFor="modal-verified" className="text-[10px] text-gray-400 uppercase font-bold cursor-pointer">
+                <label htmlFor="modal-verified" className="text-[10px] text-gray-400 uppercase font-bold cursor-pointer hover:text-gold-500 transition-colors">
                   Mark as Audited & Verified listing
                 </label>
               </div>
@@ -714,7 +714,7 @@ export default function AdminProperties() {
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="px-5 py-2.5 rounded bg-obsidian-900 border border-gray-800 text-gray-400 hover:text-white uppercase font-bold text-[10px] tracking-wider"
+                  className="px-5 py-2.5 rounded bg-obsidian-900 border border-gray-800 text-gray-400 hover:text-white uppercase font-bold text-[10px] tracking-wider transition-colors"
                 >
                   Cancel
                 </button>
@@ -722,7 +722,7 @@ export default function AdminProperties() {
                 <button
                   type="submit"
                   disabled={submitLoading}
-                  className="gold-gradient-bg text-obsidian-950 px-6 py-2.5 rounded shadow shadow-gold-500/10 hover:shadow-gold-500/25 font-bold uppercase text-[10px] tracking-wider flex items-center space-x-1"
+                  className="bg-gold-500 text-obsidian-950 px-6 py-2.5 rounded shadow shadow-gold-500/10 hover:shadow-gold-500/25 font-bold uppercase text-[10px] tracking-wider flex items-center space-x-1"
                 >
                   {submitLoading ? (
                     <>

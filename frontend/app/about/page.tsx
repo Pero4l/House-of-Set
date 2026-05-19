@@ -12,7 +12,7 @@ export default function About() {
       {/* Cinematic Banner */}
       <section className="relative py-24 px-4 text-center overflow-hidden bg-obsidian-900 border-b border-gold-500/5">
         <div className="absolute inset-0 z-0 opacity-10">
-          <div className="absolute top-0 right-0 h-96 w-96 rounded-full gold-gradient-bg blur-3xl"></div>
+          <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-gold-500 blur-3xl"></div>
         </div>
         
         <div className="relative z-10 max-w-4xl mx-auto space-y-4">

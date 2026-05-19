@@ -273,26 +273,26 @@ export default function AdminChats() {
   };
 
   return (
-    <div className="space-y-8 h-[calc(100vh-8rem)] flex flex-col justify-between">
+    <div className="space-y-8 h-[calc(100vh-8rem)] flex flex-col justify-between animate-fadeIn">
       
       {/* Title brief */}
       <div className="space-y-1">
-        <h1 className="text-2xl font-serif font-extrabold text-white uppercase tracking-wider">Direct Chats</h1>
-        <p className="text-xs text-gray-500 font-light">
+        <h1 className="text-2xl font-serif font-extrabold text-gold-700 uppercase tracking-wider">Direct Chats</h1>
+        <p className="text-sm text-gray-500 font-light">
           Audited customer support live chat. Communicate with platform members securely under absolute mediation.
         </p>
       </div>
 
       {/* Main split applet */}
-      <div className="flex-1 glass-panel rounded-2xl flex flex-row overflow-hidden shadow-2xl relative">
+      <div className="flex-1 glass-panel rounded-2xl flex flex-row overflow-hidden shadow-2xl relative border border-gold-500/5 hover:border-gold-500/10 transition-all">
         
         {/* Left Side: Users list */}
-        <div className={`w-full md:w-80 border-r border-gray-900 bg-obsidian-950/20 flex flex-col ${mobileView === 'chat' ? 'hidden md:flex' : 'flex'}`}>
-          <div className="p-4 bg-obsidian-900 border-b border-gray-900">
+        <div className={`w-full md:w-80 border-r border-gray-950 bg-obsidian-950/20 flex flex-col ${mobileView === 'chat' ? 'hidden md:flex' : 'flex'}`}>
+          <div className="p-4 bg-obsidian-900 border-b border-gray-900/60">
             <h3 className="text-xs font-bold text-white uppercase tracking-wider">Active Client Threads</h3>
           </div>
 
-          <div className="flex-1 overflow-y-auto divide-y divide-gray-900/50">
+          <div className="flex-1 overflow-y-auto divide-y divide-gray-950">
             {loadingConv ? (
               <div className="p-8 text-center">
                 <div className="h-5 w-5 rounded-full border-2 border-gold-500 border-t-transparent animate-spin mx-auto"></div>
@@ -314,7 +314,7 @@ export default function AdminChats() {
                   >
                     <div className="flex items-center space-x-3 overflow-hidden pr-2">
                       {/* Avatar */}
-                      <div className="h-9 w-9 rounded-full bg-obsidian-900 flex items-center justify-center text-gold-500 font-bold uppercase text-xs border border-gray-850">
+                      <div className="h-9 w-9 rounded-full bg-obsidian-900 flex items-center justify-center text-gold-500 font-bold uppercase text-xs border border-gold-500/10 flex-shrink-0">
                         {c.user.name.substring(0, 2)}
                       </div>
 
@@ -331,7 +331,7 @@ export default function AdminChats() {
 
                     {/* Unread circle badge */}
                     {isUnread && (
-                      <div className="h-2 w-2 rounded-full gold-gradient-bg flex-shrink-0 shadow shadow-gold-500"></div>
+                      <div className="h-2 w-2 rounded-full bg-gold-500 flex-shrink-0 shadow shadow-gold-500"></div>
                     )}
                   </button>
                 );
@@ -345,7 +345,7 @@ export default function AdminChats() {
           {selectedUser ? (
             <>
               {/* Active thread header */}
-              <div className="p-4 bg-obsidian-900 border-b border-gray-900 flex items-center justify-between z-10">
+              <div className="p-4 bg-obsidian-900 border-b border-gray-900/60 flex items-center justify-between z-10">
                 <div className="flex items-center space-x-3">
                   
                   {/* Mobile Back indicator button */}
@@ -371,7 +371,7 @@ export default function AdminChats() {
               </div>
 
               {/* Message bubbles body */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-obsidian-950/20 scrollbar-thin">
                 {loadingMsg ? (
                   <div className="h-full flex items-center justify-center">
                     <div className="h-6 w-6 rounded-full border-2 border-gold-500 border-t-transparent animate-spin"></div>
@@ -387,8 +387,8 @@ export default function AdminChats() {
                       >
                         <div className={`max-w-[85%] sm:max-w-[75%] rounded-xl p-3.5 text-xs shadow-md border ${
                           isClient 
-                            ? 'bg-obsidian-900 text-gray-300 border-gray-900 rounded-bl-none' 
-                            : 'gold-gradient-bg text-obsidian-950 border-gold-500 rounded-br-none font-medium'
+                            ? 'bg-obsidian-900 text-gray-300 border-gray-900/60 rounded-bl-none' 
+                            : 'bg-gold-500 text-obsidian-950 border-gold-500 rounded-br-none font-semibold'
                         }`}>
                           <p className="leading-relaxed break-words">{msg.content}</p>
                           <span className={`block text-[8px] mt-1.5 text-right ${
@@ -419,13 +419,13 @@ export default function AdminChats() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   disabled={sending}
-                  className="flex-1 bg-obsidian-950 border border-gray-800 rounded-lg px-3 py-2.5 text-xs focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
+                  className="flex-1 bg-obsidian-950 border border-gold-500/20 rounded-lg px-3 py-2.5 text-xs focus:outline-none focus:border-gold-500 text-gray-300 transition-colors"
                 />
 
                 <button
                   type="submit"
                   disabled={!input.trim() || sending}
-                  className="gold-gradient-bg text-obsidian-950 p-2.5 rounded-lg shadow shadow-gold-500/10 hover:shadow-gold-500/35 hover:scale-[1.02] disabled:opacity-50 disabled:scale-100 disabled:shadow-none transition-all flex items-center justify-center"
+                  className="bg-gold-500 text-obsidian-950 p-2.5 rounded-lg shadow shadow-gold-500/10 hover:shadow-gold-500/35 hover:scale-[1.02] disabled:opacity-50 disabled:scale-100 disabled:shadow-none transition-all flex items-center justify-center"
                 >
                   {sending ? (
                     <Loader2 className="h-4 w-4 animate-spin" />

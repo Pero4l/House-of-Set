@@ -167,18 +167,18 @@ export default function AdminTransactions() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 animate-fadeIn">
       
       {/* Title brief */}
       <div className="space-y-1">
-        <h1 className="text-2xl font-serif font-extrabold text-white uppercase tracking-wider">Transaction Auditing</h1>
-        <p className="text-xs text-gray-500 font-light">
+        <h1 className="text-2xl font-serif font-extrabold text-gold-700 uppercase tracking-wider">Transaction Auditing</h1>
+        <p className="text-sm text-gray-500 font-light">
           Audit pending rental bookings, purchase inquiries, and farmland leases. Toggle approvals to cascade listing updates.
         </p>
       </div>
 
       {/* Grid List table panel */}
-      <div className="glass-panel rounded-xl overflow-hidden shadow-2xl">
+      <div className="glass-panel rounded-xl overflow-hidden shadow-2xl border border-gold-500/5 hover:border-gold-500/10 transition-all">
         {loading ? (
           <div className="p-8 text-center">
             <div className="h-6 w-6 rounded-full border-2 border-gold-500 border-t-transparent animate-spin mx-auto"></div>
@@ -187,7 +187,7 @@ export default function AdminTransactions() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-obsidian-900 border-b border-gray-900 text-gold-500 uppercase font-bold tracking-wider">
+                <tr className="bg-obsidian-900 border-b border-gray-900/60 text-gold-500 uppercase font-bold tracking-wider">
                   <th className="p-4">Client Member</th>
                   <th className="p-4">Target Property</th>
                   <th className="p-4">Mediate Type</th>
@@ -196,7 +196,7 @@ export default function AdminTransactions() {
                   <th className="p-4 text-center">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-900">
+              <tbody className="divide-y divide-gray-950">
                 {transactions.map((tx) => {
                   const formattedTotal = new Intl.NumberFormat('en-NG', {
                     style: 'currency',
@@ -229,7 +229,7 @@ export default function AdminTransactions() {
 
                       {/* Type */}
                       <td className="p-4">
-                        <span className="bg-obsidian-900 text-gold-500/80 px-2 py-0.5 rounded font-semibold uppercase text-[9px] border border-gray-850">
+                        <span className="bg-obsidian-900 text-gold-500/80 px-2 py-0.5 rounded font-semibold uppercase text-[9px] border border-gold-500/10">
                           {tx.type}
                         </span>
                       </td>
@@ -250,22 +250,22 @@ export default function AdminTransactions() {
                             <>
                               <button
                                 onClick={() => handleUpdateStatus(tx.id, 'Approved')}
-                                className="text-emerald-400 hover:text-white p-1.5 rounded bg-emerald-950/20 border border-emerald-900/20 hover:bg-emerald-500 transition-all"
+                                className="text-emerald-400 hover:text-white p-1.5 rounded bg-emerald-950/20 border border-emerald-900/20 hover:bg-emerald-500 transition-all cursor-pointer"
                                 title="Approve Set"
                               >
-                                <Check className="h-3.5 w-3.5" />
+                                <Check className="h-3.5 w-3.5 stroke-[3]" />
                               </button>
                               
                               <button
                                 onClick={() => handleUpdateStatus(tx.id, 'Rejected')}
-                                className="text-red-400 hover:text-white p-1.5 rounded bg-red-950/20 border border-red-900/20 hover:bg-red-500 transition-all"
+                                className="text-red-400 hover:text-white p-1.5 rounded bg-red-950/20 border border-red-900/20 hover:bg-red-500 transition-all cursor-pointer"
                                 title="Reject Request"
                               >
-                                <X className="h-3.5 w-3.5" />
+                                <X className="h-3.5 w-3.5 stroke-[3]" />
                               </button>
                             </>
                           ) : (
-                            <span className="text-[10px] text-gray-600 italic">Audited</span>
+                            <span className="text-[10px] text-gray-655 italic">Audited</span>
                           )}
 
                         </div>

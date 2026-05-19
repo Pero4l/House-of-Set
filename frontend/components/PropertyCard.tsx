@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { MapPin, Heart, ShieldCheck, HelpCircle } from 'lucide-react';
 
 interface PropertyCardProps {
@@ -23,6 +23,7 @@ interface PropertyCardProps {
 }
 
 export default function PropertyCard({ property, isSavedInitial = false }: PropertyCardProps) {
+  const router = useRouter();
   const [isSaved, setIsSaved] = useState(isSavedInitial);
   const [loading, setLoading] = useState(false);
 
@@ -68,9 +69,9 @@ export default function PropertyCard({ property, isSavedInitial = false }: Prope
     : 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80';
 
   return (
-    <Link 
-      href={`/properties/${property.id}`}
-      className="block glass-panel glass-panel-hover rounded-xl overflow-hidden group shadow-lg"
+    <div 
+      onClick={() => router.push(`/properties/${property.id}`)}
+      className="block glass-panel glass-panel-hover rounded-xl overflow-hidden group shadow-lg cursor-pointer"
     >
       <div className="relative h-64 w-full overflow-hidden bg-obsidian-900">
         
@@ -159,6 +160,6 @@ export default function PropertyCard({ property, isSavedInitial = false }: Prope
         )}
 
       </div>
-    </Link>
+    </div>
   );
 }

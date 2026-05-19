@@ -1,7 +1,11 @@
-import Link from 'next/link';
+'use client';
+
+import { useRouter } from 'next/navigation';
 import { Mail, Phone, MapPin, Compass } from 'lucide-react';
 
 export default function Footer() {
+  const router = useRouter();
+
   return (
     <footer className="w-full bg-obsidian-900 border-t border-gold-500/10 text-gray-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -9,14 +13,17 @@ export default function Footer() {
           
           {/* Brand Intro */}
           <div className="space-y-4">
-            <Link href="/" className="flex items-center space-x-2">
-              <span className="text-xl font-serif font-extrabold tracking-wider gold-gradient-text">
+            <div 
+              onClick={() => router.push('/')} 
+              className="flex items-center space-x-2 cursor-pointer"
+            >
+              <span className="text-xl font-serif font-extrabold tracking-wider text-gold-700">
                 HOUSE OF SET
               </span>
-              <span className="h-1.5 w-1.5 rounded-full gold-gradient-bg"></span>
-            </Link>
+              <span className="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+            </div>
             <p className="text-sm text-gray-500 leading-relaxed">
-              Nigeria\'s premier luxury property marketplace, securing high-yield investments and premium accommodations. Starting initially in Plateau State, scaling country-wide under absolute security.
+              Nigeria's premier luxury property marketplace, securing high-yield investments and premium accommodations. Starting initially in Plateau State, scaling country-wide under absolute security.
             </p>
             <div className="flex space-x-4 pt-2">
               {['Twitter', 'Instagram', 'LinkedIn', 'Facebook'].map((social) => (
@@ -36,38 +43,83 @@ export default function Footer() {
             <h3 className="text-sm font-bold uppercase tracking-wider text-gold-500 mb-4">Directories</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="hover:text-gold-500 hover:underline transition-colors duration-300">Home</Link>
+                <div 
+                  onClick={() => router.push('/')} 
+                  className="hover:text-gold-500 hover:underline transition-colors duration-300 cursor-pointer"
+                >
+                  Home
+                </div>
               </li>
               <li>
-                <Link href="/properties" className="hover:text-gold-500 hover:underline transition-colors duration-300">Explore Properties</Link>
+                <div 
+                  onClick={() => router.push('/properties')} 
+                  className="hover:text-gold-500 hover:underline transition-colors duration-300 cursor-pointer"
+                >
+                  Explore Properties
+                </div>
               </li>
               <li>
-                <Link href="/about" className="hover:text-gold-500 hover:underline transition-colors duration-300">About Our Vision</Link>
+                <div 
+                  onClick={() => router.push('/about')} 
+                  className="hover:text-gold-500 hover:underline transition-colors duration-300 cursor-pointer"
+                >
+                  About Our Vision
+                </div>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-gold-500 hover:underline transition-colors duration-300">Contact Administrative Desk</Link>
+                <div 
+                  onClick={() => router.push('/contact')} 
+                  className="hover:text-gold-500 hover:underline transition-colors duration-300 cursor-pointer"
+                >
+                  Contact Administrative Desk
+                </div>
               </li>
             </ul>
           </div>
 
-          {/* Property Categories */}
+          {/* Property Portfolios */}
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wider text-gold-500 mb-4">Portfolios</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/properties?category=Apartment" className="hover:text-gold-500 transition-colors duration-300">Luxury Apartments</Link>
+                <div 
+                  onClick={() => router.push('/properties?category=Apartment')} 
+                  className="hover:text-gold-500 transition-colors duration-300 cursor-pointer"
+                >
+                  Luxury Apartments
+                </div>
               </li>
               <li>
-                <Link href="/properties?category=Shortlet" className="hover:text-gold-500 transition-colors duration-300">Gold Shortlets</Link>
+                <div 
+                  onClick={() => router.push('/properties?category=Shortlet')} 
+                  className="hover:text-gold-500 transition-colors duration-300 cursor-pointer"
+                >
+                  Gold Shortlets
+                </div>
               </li>
               <li>
-                <Link href="/properties?category=Farmland" className="hover:text-gold-500 transition-colors duration-300">Fertile Farmlands</Link>
+                <div 
+                  onClick={() => router.push('/properties?category=Farmland')} 
+                  className="hover:text-gold-500 transition-colors duration-300 cursor-pointer"
+                >
+                  Fertile Farmlands
+                </div>
               </li>
               <li>
-                <Link href="/properties?category=Land" className="hover:text-gold-500 transition-colors duration-300">Residential Lands</Link>
+                <div 
+                  onClick={() => router.push('/properties?category=Land')} 
+                  className="hover:text-gold-500 transition-colors duration-300 cursor-pointer"
+                >
+                  Residential Lands
+                </div>
               </li>
               <li>
-                <Link href="/properties?category=House" className="hover:text-gold-500 transition-colors duration-300">Luxury Mansions & Estates</Link>
+                <div 
+                  onClick={() => router.push('/properties?category=House')} 
+                  className="hover:text-gold-500 transition-colors duration-300 cursor-pointer"
+                >
+                  Luxury Mansions & Estates
+                </div>
               </li>
             </ul>
           </div>
